@@ -29,6 +29,8 @@
       "pangolin/newt"
       "komodo-periphery"
       "agents"
+      "axome/guidance"
+      "axome/models"
       "axophyte/code"
       "axophyte/hindsight"
       "axophyte/web"

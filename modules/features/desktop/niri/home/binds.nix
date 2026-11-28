@@ -7,6 +7,7 @@
 }:
 let
   inherit (pkgs.stdenv.hostPlatform) system;
+  zen-browser = inputs.zen-browser.packages.${system}.beta;
   axome = inputs.axome.packages.${system}.default;
 in
 {
@@ -20,7 +21,7 @@ in
       # Applications
       "Mod+G".action.spawn = lib.getExe pkgs.ghostty;
       "Mod+E".action.spawn = lib.getExe axome;
-      "Mod+W".action.spawn = lib.getExe pkgs.helium;
+      "Mod+W".action.spawn = lib.getExe zen-browser;
       # Helium creates this separate profile on first launch.
       "Mod+Alt+W".action.spawn = [
         (lib.getExe pkgs.helium)

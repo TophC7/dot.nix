@@ -27,6 +27,12 @@ let
   ];
   extraFiles = [
     {
+      repository = "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF";
+      revision = "c4b90228246aef7ecc6cb2be9d80575a911a0f3a";
+      name = "Huihui-Qwen3.8-27B-abliterated-Underdog-Saluki-Swift-1.5-IQ2.gguf";
+      sha256 = "b1a6c9e8f2f941bd71eff32681fa751caa66ff3e71c55cbb646f7e88eb3d3999";
+    }
+    {
       repository = "bigatuna/Qwen3.5-9b-Sushi-Coder-RL-GGUF";
       revision = "c29d1417c6fead5838a928ccf3c5735a2604d0e2";
       name = "Qwen3.5-9b-Sushi-Coder-RL.Q8_0.gguf";
@@ -110,6 +116,7 @@ in
   # Qwen3.8-27B keeps 16 full-attention layers (vs 8 on the 9B): 128k KV does
   # not fit beside its 10.8 GB weights in 16 GB VRAM; 64k at q8_0 does. The MTP
   # head stays idle: its draft context runs ROCm out of memory at 64k.
+  # The 2-bit Saluki build (7.4 GiB) frees enough VRAM for 128k at q8_0.
   environment.etc."llama/models.ini".text = ''
     version = 1
 
@@ -152,6 +159,15 @@ in
     cache-type-k = q8_0
     cache-type-v = q8_0
     load-on-startup = true
+
+    [qwen3.8-27b-abliterated-saluki]
+    model = ${modelDir}/Huihui-Qwen3.8-27B-abliterated-Underdog-Saluki-Swift-1.5-IQ2.gguf
+    mmproj = ${modelDir}/mmproj-Qwen3.8-27B-BF16.gguf
+    image-min-tokens = 1024
+    gpu-layers = 99
+    fit = off
+    cache-type-k = q8_0
+    cache-type-v = q8_0
 
     [qwen3.8-27b]
     model = ${modelDir}/Qwen3.8-27B-GSQ-RCO-IQ3_S-mtp.gguf

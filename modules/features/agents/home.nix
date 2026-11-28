@@ -1,5 +1,7 @@
 # Agent tooling module orchestrator.
 {
+  host,
+  inputs,
   pkgs,
   lib,
   secrets ? { },
@@ -15,7 +17,7 @@ in
   home.packages = with pkgs; [
     ripgrep
     orbit-pi
-    orca-ide
+    inputs.llm-agents.packages.${host.system}.orca
     bb
   ];
 

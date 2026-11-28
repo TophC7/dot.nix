@@ -26,7 +26,7 @@
         name = "Lexend";
       };
       monospace = {
-        package = pkgs.monocraft-nerd-fonts;
+        package = pkgs.monocraft;
         name = "Monocraft";
       };
       emoji = {

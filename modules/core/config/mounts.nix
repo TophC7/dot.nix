@@ -32,6 +32,7 @@ let
     repo = {
       server = "nimbus";
       path = "/repo";
+      options = "nfsvers=4.2,noatime,soft,actimeo=1";
     };
     store = {
       server = "zebes";
@@ -44,14 +45,14 @@ let
   };
 
   # Helper function to generate mount configuration
-  # /repo gets stricter cache settings for Nix flake consistency
+  # /repo gets stricter cache settings for dev file-watching and Nix flake consistency
   mkNfsMount = name: cfg: {
     mount = {
       enable = true;
       what = "${cfg.server}:${cfg.path}";
       where = cfg.path;
       type = "nfs";
-      options = "nfsvers=4.2,noatime,soft";
+      options = cfg.options or "nfsvers=4.2,noatime,soft";
       after = [ "network-online.target" ];
       wants = [ "network-online.target" ];
       mountConfig = {

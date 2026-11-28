@@ -17,6 +17,9 @@
   secrets ? { },
   ...
 }:
+let
+  nimbusSigningKey = secrets.service.nimbusNixSigning.publicKey or null;
+in
 {
   imports = lib.flatten [
     (lib.fs.scanPaths ./config)
@@ -76,9 +79,19 @@
     ];
   };
 
+  nixpkgs.overlays = [
+    # Nixpkgs' Rust hook requires system Oniguruma, but Fresh omits it.
+    # Remove this override once fresh-editor declares the dependency upstream.
+    (final: prev: {
+      fresh-editor = prev.fresh-editor.overrideAttrs (old: {
+        buildInputs = (old.buildInputs or [ ]) ++ [ final.oniguruma ];
+      });
+    })
+  ];
+
   ## Localization ##
   i18n.defaultLocale = lib.mkDefault "en_US.UTF-8";
-  time.timeZone = lib.mkDefault "America/New_York";
+  time.timeZone = lib.mkDefault "America/Puerto_Rico";
   networking.timeServers = [ "pool.ntp.org" ];
 
   ## Firmware and SUDO ##
@@ -140,10 +153,16 @@
         "https://cache.numtide.com"
       ];
 
+      # The daemon reads the private key at runtime; it never enters the Nix store.
+      secret-key-files = lib.mkIf (host.hostName == "nimbus" && nimbusSigningKey != null) [
+        "/var/lib/nix-signing/nimbus.sec"
+      ];
+
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
-      ];
+      ]
+      ++ lib.optional (nimbusSigningKey != null) nimbusSigningKey;
     };
   };
 }

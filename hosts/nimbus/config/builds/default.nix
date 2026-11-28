@@ -49,6 +49,8 @@ in
       HOST_BUILD_SYSTEM = pkgs.stdenv.hostPlatform.system;
       # Throwaway/loaner hosts: nothing consumes their closures from the cache.
       HOST_BUILD_SKIP = "meowl vm";
+      # Store cleanup runs first (../gc.nix); refuse to start a build below this.
+      HOST_BUILD_MIN_FREE_GIB = "30";
       HOST_BUILD_MIX_REPO = mixRepo;
       HOST_BUILD_DOT_REPO = dotRepo;
       HOST_BUILD_NOTIFY_URL = "${secrets.service.discord.lenix}?avatar=no&footer=no";

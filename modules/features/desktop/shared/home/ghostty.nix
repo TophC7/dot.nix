@@ -1,17 +1,13 @@
 # Ghostty terminal emulator configuration
 # Replaces the default terminal emulator; gnome-terminal/gnome-console is disabled
 {
-  inputs,
   lib,
   pkgs,
   ...
 }:
-let
-  monocraft = inputs.mix-nix.packages.${pkgs.stdenv.hostPlatform.system}.monocraft-nerd-fonts;
-in
 {
   # Pin the font package so fontconfig can resolve "Monocraft Nerd Font"
-  home.packages = [ monocraft ];
+  home.packages = [ pkgs.monocraft ];
 
   programs.ghostty = {
     enable = lib.mkDefault true;

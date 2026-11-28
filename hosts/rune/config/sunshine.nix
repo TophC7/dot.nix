@@ -68,8 +68,11 @@ let
 
   eden-close = pkgs.writeScript "eden-close" ''
     #!${lib.getExe pkgs.fish}
-    # Force kill eden — graceful close doesn't work reliably
-    pkill -9 -x .eden-wrapped
+    # Force kill eden — graceful close doesn't work reliably.
+    # Kill by window PID: the binary's name depends on how nixpkgs wraps it.
+    for pid in (niri msg --json windows | ${lib.getExe pkgs.jq} -r '.[] | select(.app_id == "dev.eden_emu.eden") | .pid')
+      kill -9 $pid
+    end
   '';
 in
 {

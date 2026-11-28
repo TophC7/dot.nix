@@ -1,30 +1,33 @@
 # Garbage collection and store retention for the remote and nightly builder.
 {
+  config,
   lib,
+  pkgs,
   ...
 }:
-
+let
+  # Every generation pins its full build closure (keep-outputs below), so the
+  # count, not age, bounds the store. 10 covers ~2 weeks of nightly kernels.
+  keepGenerations = 10;
+  nix = config.nix.package;
+  storeCleanup = pkgs.writeScript "host-builder-store-cleanup" ''
+    #!${lib.getExe pkgs.fish} --no-config
+    ${lib.getExe' nix "nix-env"} --profile /nix/var/nix/profiles/system --delete-generations +${toString keepGenerations}
+    ${lib.getExe' nix "nix-collect-garbage"}
+  '';
+in
 {
-  # Automatic garbage collection configuration
-  # Retain build outputs between remote and nightly builds.
-  nix.gc = {
-    automatic = true;
-    dates = lib.mkForce "Mon *-*-* 03:30:00";
-    options = lib.mkForce (
-      let
-        keepDays = 60;
-        maxStore = "500G";
-      in
-      "--delete-older-than ${toString keepDays}d --max-freed ${maxStore}"
-    );
-    persistent = true;
-    randomizedDelaySec = lib.mkForce "45min";
-  };
+  # The nightly build is the only store churn worth collecting for, so collect
+  # right before it, when the space is needed. One GC path, no competing timer.
+  nix.gc.automatic = lib.mkForce false;
 
-  # Enhanced Nix store optimization settings
+  # `+` runs as root past the unit's sandbox (profiles are root-owned); `-` lets
+  # the build's own free-space check report a failed cleanup instead.
+  systemd.services.host-builder.serviceConfig.ExecStartPre = "-+${storeCleanup}";
+
   nix.settings = {
-    # Keep build dependencies reusable between nightly runs. Root retention
-    # bounds host generations; disabling these can force custom tools to rebuild.
+    # Keep build dependencies reusable between nightly runs. Generation pruning
+    # above bounds what they pin; disabling these can force custom tools to rebuild.
     keep-derivations = true;
     keep-outputs = true;
     keep-env-derivations = true;
@@ -33,8 +36,4 @@
     min-free = lib.mkForce (128 * 1024 * 1024); # 128MB minimum free
     max-free = lib.mkForce (10 * 1024 * 1024 * 1024); # 10GB target free space
   };
-
-  # nix.gc above is the only garbage collection path. Keeping a second
-  # nix-collect-garbage timer makes write-heavy store cleanup harder to reason
-  # about on this host.
 }

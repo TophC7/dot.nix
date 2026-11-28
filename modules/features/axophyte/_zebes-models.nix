@@ -30,6 +30,16 @@ hosts: {
       ];
     }
     {
+      id = "qwen3.8-27b-abliterated-saluki";
+      name = "Qwen3.8/27B Abliterated Saluki";
+      contextWindow = 131072;
+      efforts = [
+        "low"
+        "medium"
+        "xhigh"
+      ];
+    }
+    {
       id = "qwopus3.5-9b-coder";
       name = "Qwopus3.5/9B Coder";
       contextWindow = 131072;

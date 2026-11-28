@@ -19,7 +19,6 @@
 
       # monospace fonts
       monocraft
-      monocraft-nerd-fonts
 
       # nerdfonts
       nerd-fonts.fira-code

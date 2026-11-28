@@ -39,7 +39,7 @@ function report --argument-names heading
     notify (string join \n $report_lines | string collect)
 end
 
-for variable in HOST_BUILD_STATE HOST_BUILD_SYSTEM HOST_BUILD_NOTIFY_URL HOST_BUILD_MIX_REPO HOST_BUILD_DOT_REPO
+for variable in HOST_BUILD_STATE HOST_BUILD_SYSTEM HOST_BUILD_NOTIFY_URL HOST_BUILD_MIX_REPO HOST_BUILD_DOT_REPO HOST_BUILD_MIN_FREE_GIB
     if not set -q $variable; or test -z "$$variable"
         fail "$variable is required"
     end
@@ -49,6 +49,12 @@ if not string match -q '/*' -- "$HOST_BUILD_STATE"; or test "$HOST_BUILD_STATE" 
 end
 
 mkdir -p "$HOST_BUILD_STATE"; or fail "Cannot create state directory $HOST_BUILD_STATE"
+
+# LTO kernels die mid-build with cryptic clang errors when the store fills.
+set -l free_gib (df --output=avail -B1G /nix/store | tail -n 1 | string trim)
+if test "$free_gib" -lt "$HOST_BUILD_MIN_FREE_GIB"
+    fail "Only $free_gib GiB free in /nix/store after cleanup (need $HOST_BUILD_MIN_FREE_GIB GiB)"
+end
 
 # systemd serializes the service; flock also covers manual script invocations.
 # Re-exec this exact interpreter with --no-config: a plain `fish` child sources

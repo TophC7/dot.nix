@@ -36,7 +36,7 @@ let
     ];
 
     modelRoles = {
-      default = "openai-codex/gpt-6.1-sol:high";
+      default = "openai-codex/gpt-6.2-sol:high";
       commit = "openai-codex/gpt-6.1-terra:low";
       plan = "anthropic/claude-fable-5-2:medium";
       smol = "openai-codex/gpt-6.1-terra:medium";
@@ -46,7 +46,7 @@ let
       carbon = "google/gemini-4-carbon:low";
       opus = "anthropic/claude-opus-5-5:high";
       fable = "anthropic/claude-fable-5-2:medium";
-      astra = "openai-codex/gpt-6-astra:high";
+      astra = "openai-codex/gpt-6.2-astra:high";
     };
 
     cycleOrder = [
@@ -120,6 +120,7 @@ let
     eval.py = false;
     python.kernelMode = "session";
     goal.enabled = false;
+    commit.enabled = false;
 
     task = {
       eager = "preferred";
@@ -312,7 +313,7 @@ let
 in
 {
   home.packages = [
-    pkgs.omp
+    inputs.llm-agents.packages.${host.system}.omp
   ];
 
   home.sessionVariables = {

@@ -22,7 +22,7 @@ let
     "/run/wrappers"
     "/etc/profiles/per-user/${user}"
     "/run/current-system/sw"
-    pkgs.pi
+    inputs.llm-agents.packages.${host.system}.pi
     pkgs.git
     pkgs.ripgrep
     pkgs.fd

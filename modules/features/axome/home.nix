@@ -3,6 +3,7 @@
   inputs,
   secrets,
   lib,
+  pkgs,
   host,
   ...
 }:
@@ -20,10 +21,42 @@ in
   programs.axome = {
     enable = true;
     settings = {
+      axo = {
+        defaultAgent = "axophyte";
+        # Linked by axome/guidance.
+        extensions = [ { id = "axophyte"; } ];
+        # Project extensions live in each repo's .axome/axo/extensions.
+        projectExtensions."/repo/rust/Axome" = [ { id = "bun-only"; } ];
+        webSearch.providers = [
+          "openai-codex"
+          "anthropic"
+          "parallel"
+        ];
+        docs.retentionDays = 60;
+        browser.executablePath = lib.getExe pkgs.helium;
+        modelRoles = {
+          default = "anthropic-subscription/claude-opus-5-5:medium:standard";
+          reason = "anthropic-subscription/claude-fable-5-2:medium:standard";
+          work = "openai-codex/gpt-6.2-astra:medium:standard";
+          dash = "openai-codex/gpt-6.1-terra:high:fast";
+          memory = "openai-codex/gpt-6.1-terra:low:standard";
+        };
+      };
+      memory = {
+        enabled = true;
+        semantic = true;
+        bank = "main";
+        exclude = false;
+        banks = { };
+        capture = {
+          compaction = true;
+          close = true;
+        };
+      };
       window = {
-        external_file_open_mode = "prefer_folder";
-        external_folder_open_mode = "new_window";
-        tab_beam_position = "bottom";
+        externalFileOpenMode = "preferFolder";
+        externalFolderOpenMode = "newWindow";
+        tabBeamPosition = "bottom";
         theme = "system";
       };
       remotes = {
