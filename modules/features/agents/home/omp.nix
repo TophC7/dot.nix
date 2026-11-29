@@ -146,8 +146,7 @@ let
     error.notify = "on";
     ask.notify = "on";
     secrets.enabled = true;
-    # Any non-"none" value enables the personality slot; axophyte's PERSONALITY.md replaces the preset text.
-    personality = "default";
+    personality = "none";
     doubleEscapeAction = "rewind";
     spelling.autocomplete = "smollm";
     recap.enabled = false;
@@ -188,7 +187,7 @@ let
       # resolve fine and silently lose all of it.
       zebes =
         let
-          zebes = import ../_zebes-models.nix hosts;
+          zebes = import ../../axophyte/_zebes-models.nix hosts;
         in
         {
           inherit (zebes) baseUrl;
@@ -330,7 +329,7 @@ in
 
   home.file = {
     ".omp/agent" = {
-      source = inputs.axophyte.packages.${host.system}.code;
+      source = inputs.axophyte.packages.${host.system}.generic;
       recursive = true;
     };
     ".omp/agent/models.yml".source = modelsFile;

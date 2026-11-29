@@ -30,7 +30,6 @@
       "acme"
       "agents"
       "axophyte/chat"
-      "axophyte/code"
       "bluetooth"
       "ddcutil"
       "docker"

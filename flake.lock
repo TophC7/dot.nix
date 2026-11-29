@@ -70,11 +70,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795894164,
-        "narHash": "sha256-YymPTDefNukW9eM0Wt4Bv9jbb5rUy52if8GVcban/OI=",
+        "lastModified": 1795919501,
+        "narHash": "sha256-/Jn9ko3D6p3soZTAVz/GoYqvpXnESsWIkyH2yjS0sKM=",
         "ref": "refs/heads/main",
-        "rev": "525e6db1cba18b0e109fcbf42102d17db93f8b2f",
-        "revCount": 247,
+        "rev": "1e7328a1603e52c676ce0cb3cce35a66cd259e5e",
+        "revCount": 252,
         "type": "git",
         "url": "file:///repo/rust/Axome"
       },
@@ -91,11 +91,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1795807102,
-        "narHash": "sha256-q3MVDaHpXF3Yx7l4MtHvk2jDgLcT0a0Ib0pxsWTB5i0=",
+        "lastModified": 1795923055,
+        "narHash": "sha256-K10gsYwQWeDglWgGXZagAbttBMshphPxzGTyUhBe8Kw=",
         "ref": "refs/heads/main",
-        "rev": "eea487512d342a54d614a6e1c92c9c9fc139c976",
-        "revCount": 26,
+        "rev": "f9c83ae4dd097ac6e2a9497e79ee1711526b7ce7",
+        "revCount": 28,
         "type": "git",
         "url": "file:///repo/misc/axophyte"
       },

@@ -1,6 +1,6 @@
 { inputs, host, ... }:
 let
-  guidance = inputs.axophyte.packages.${host.system}.axome;
+  guidance = inputs.axophyte.packages.${host.system}.code;
 in
 {
   xdg.configFile = {

@@ -41,7 +41,6 @@
       "waydroid"
       "chromium"
       "agents"
-      "axophyte/code"
       "vscode"
       "xdg"
       "helium"

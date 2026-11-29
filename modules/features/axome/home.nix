@@ -35,10 +35,10 @@ in
         docs.retentionDays = 60;
         browser.executablePath = lib.getExe pkgs.helium;
         modelRoles = {
-          default = "anthropic-subscription/claude-opus-5-5:medium:standard";
+          default = "google-antigravity/gemini-4-neon:low:standard";
           reason = "anthropic-subscription/claude-fable-5-2:medium:standard";
-          work = "openai-codex/gpt-6.2-astra:medium:standard";
-          dash = "openai-codex/gpt-6.1-terra:high:fast";
+          work = "anthropic-auth/claude-opus-5-5:medium:standard";
+          dash = "openai-codex/gpt-6.2-sol:low:fast";
           memory = "openai-codex/gpt-6.1-terra:low:standard";
         };
       };
