@@ -26,6 +26,7 @@
     ## Media ##
     ffmpeg_8-full
     spotify
+    spotifast
     gpu-screen-recorder-gtk
     moonlight-qt
     vlc

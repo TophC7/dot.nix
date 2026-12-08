@@ -29,8 +29,7 @@
       "pangolin/newt"
       "komodo-periphery"
       "agents"
-      "axome/guidance"
-      "axome/models"
+      "axome/server"
       "axophyte/hindsight"
       "axophyte/web"
     ])

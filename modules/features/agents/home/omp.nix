@@ -206,10 +206,7 @@ let
               inherit (model) id name contextWindow;
               inherit (zebes) maxTokens;
               reasoning = true;
-              input = [
-                "text"
-                "image"
-              ];
+              input = [ "text" ] ++ lib.optional (model.vision or true) "image";
               cost = {
                 input = 0;
                 output = 0;
@@ -221,7 +218,7 @@ let
               thinking = {
                 mode = "effort";
                 inherit (model) efforts;
-                defaultLevel = "medium";
+                defaultLevel = builtins.elemAt model.efforts 1;
                 requiresEffort = false;
               };
               compat = {

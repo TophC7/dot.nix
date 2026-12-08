@@ -14,49 +14,16 @@ let
   clientKey = lib.replaceStrings [ "\\" "\n" ] [ "\\\\" "\\n" ] axome.clients.${host.hostName}.key;
 in
 {
-  imports = [
-    inputs.axome.homeManagerModules.default
-  ];
+  imports = [ ./_settings.nix ];
 
   programs.axome = {
-    enable = true;
+    # Set outright: wins over axome/server's settings-only default on a host with both.
+    package = inputs.axome.packages.${host.system}.axome;
     settings = {
-      axo = {
-        defaultAgent = "axophyte";
-        # Linked by axome/guidance.
-        extensions = [ { id = "axophyte"; } ];
-        # Project extensions live in each repo's .axome/axo/extensions.
-        projectExtensions."/repo/rust/Axome" = [ { id = "bun-only"; } ];
-        webSearch.providers = [
-          "openai-codex"
-          "anthropic"
-          "parallel"
-        ];
-        docs.retentionDays = 60;
-        browser.executablePath = lib.getExe pkgs.helium;
-        modelRoles = {
-          default = "google-antigravity/gemini-4-neon:low:standard";
-          reason = "anthropic-subscription/claude-fable-5-2:medium:standard";
-          work = "anthropic-auth/claude-opus-5-5:medium:standard";
-          dash = "openai-codex/gpt-6.2-sol:low:fast";
-          memory = "openai-codex/gpt-6.1-terra:low:standard";
-        };
-      };
-      memory = {
-        enabled = true;
-        semantic = true;
-        bank = "main";
-        exclude = false;
-        banks = { };
-        capture = {
-          compaction = true;
-          close = true;
-        };
-      };
+      axo.browser.executablePath = lib.getExe pkgs.helium;
       window = {
         externalFileOpenMode = "preferFolder";
         externalFolderOpenMode = "newWindow";
-        tabBeamPosition = "bottom";
         theme = "system";
       };
       remotes = {

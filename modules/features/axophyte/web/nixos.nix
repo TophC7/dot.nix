@@ -70,10 +70,7 @@ let
             inherit (model) id name contextWindow;
             inherit (zebes) maxTokens;
             reasoning = true;
-            input = [
-              "text"
-              "image"
-            ];
+            input = [ "text" ] ++ lib.optional (model.vision or true) "image";
             cost = {
               input = 0;
               output = 0;
@@ -84,11 +81,9 @@ let
           // (
             if model ? efforts then
               {
-                thinkingLevelMap = {
-                  minimal = null;
-                  high = null;
-                  xhigh = "xhigh";
-                };
+                thinkingLevelMap = lib.genAttrs [ "minimal" "low" "medium" "high" "xhigh" ] (
+                  level: if lib.elem level model.efforts then level else null
+                );
                 compat = {
                   thinkingFormat = "chat-template";
                   chatTemplateKwargs = {

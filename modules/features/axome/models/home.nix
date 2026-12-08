@@ -5,13 +5,12 @@ let
   zebes = import ../../axophyte/_zebes-models.nix hosts;
 
   # axo sends a level's mapped value, or its own name when unmapped; `null` drops the level.
-  # Effort models: Qwen3.8's template takes low/medium/xhigh, and `off` disables thinking.
-  effortLevels = {
-    minimal = null;
-    high = null;
-    xhigh = "xhigh";
-    max = null;
-  };
+  # Effort models keep only the levels their template takes; `off` disables thinking.
+  effortLevels =
+    efforts:
+    lib.genAttrs [ "minimal" "low" "medium" "high" "xhigh" "max" ] (
+      level: if lib.elem level efforts then level else null
+    );
   # Always-thinking models: `medium` is the only level, and nothing is sent for it.
   fixedLevels = {
     off = null;
@@ -28,17 +27,14 @@ let
       inherit (m) id name contextWindow;
       inherit (zebes) maxTokens;
       reasoning = true;
-      input = [
-        "text"
-        "image"
-      ];
+      input = [ "text" ] ++ lib.optional (m.vision or true) "image";
       cost = {
         input = 0;
         output = 0;
         cacheRead = 0;
         cacheWrite = 0;
       };
-      thinkingLevelMap = if m ? efforts then effortLevels else fixedLevels;
+      thinkingLevelMap = if m ? efforts then effortLevels m.efforts else fixedLevels;
       compat.thinkingFormat = "chat-template";
     }
     // lib.optionalAttrs (m ? efforts) {

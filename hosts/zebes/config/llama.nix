@@ -6,14 +6,41 @@
 }:
 let
   port = 11434;
+
+  # ponytail: pinned ahead of nixpkgs (1.1.0) for Qwen4 (`qwen4exp`, llama.cpp >= 2026-12-03);
+  # drop the override once nixpkgs ships >= 1.1.1.
+  llamaBuild = {
+    number = "12977";
+    commit = "1579b02";
+  };
+  llama-cpp = pkgs.llama-cpp-vulkan.overrideAttrs (old: {
+    version = "1.1.1";
+    src = pkgs.fetchFromGitHub {
+      owner = "ggml-org";
+      repo = "llama.cpp";
+      tag = "v1.1.1";
+      hash = "sha256-TbaztJwADE4M3BsdAQ/tz44UuzHWDRU6uWZWInzjgLw=";
+    };
+    npmDepsHash = "sha256-ogXf1Ay3TnCLbkMcXVHdZhxL3PzJdlMT+RyXpcy/Qrw=";
+    cmakeFlags =
+      builtins.filter (
+        flag: !(lib.hasPrefix "-DLLAMA_BUILD_NUMBER" flag || lib.hasPrefix "-DLLAMA_BUILD_COMMIT" flag)
+      ) old.cmakeFlags
+      ++ [
+        (lib.cmakeFeature "LLAMA_BUILD_NUMBER" llamaBuild.number)
+        (lib.cmakeFeature "LLAMA_BUILD_COMMIT" llamaBuild.commit)
+      ];
+  });
 in
 {
   services.llama-cpp = {
     enable = true;
-    # ROCm, not Vulkan: Vulkan's flash attention over the q8_0 KV cache collapses
-    # with depth (Qwen3.8-27B prompt processing 283 → 69 t/s at 32k), while ROCm
-    # holds 752 → 537 t/s and decodes ~15% faster on the RX 7900 GRE.
-    package = pkgs.llama-cpp-rocm;
+    # Vulkan for Qwen4-35B-A3B: on RDNA3, Vulkan decodes MoE models well ahead of
+    # ROCm (W7800 Vulkan 73 t/s vs W7900 ROCm 54 t/s, day-one reports). The cost
+    # lands on the Qwen3.8-27B presets: Vulkan's flash attention over a q8_0 KV
+    # cache collapses with depth (prompt processing 283 → 69 t/s at 32k), where
+    # ROCm held 752 → 537 t/s. Revert to `pkgs.llama-cpp-rocm` for the 27B.
+    package = llama-cpp;
     settings = {
       host = host.ip;
       inherit port;

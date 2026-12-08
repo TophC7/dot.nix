@@ -27,6 +27,30 @@ let
   ];
   extraFiles = [
     {
+      repository = "synthetic0x/Qwen4-35B-A3B-Heretic-GGUF";
+      revision = "a48af1560c0dc43d2269f7db183f138c12912fb8";
+      name = "Qwen4-35B-A3B-Heretic-IQ2_M.gguf";
+      sha256 = "5e1c617864bac1d6fd6c7c605bc0b29fe6739bdf45875a719353ca7bf46e9528";
+    }
+    {
+      repository = "synthetic0x/Qwen4-35B-A3B-Heretic-GGUF";
+      revision = "a48af1560c0dc43d2269f7db183f138c12912fb8";
+      name = "mtp-Qwen4-35B-A3B-Heretic-Q4_K_M.gguf";
+      sha256 = "86d6f2235f273d3a3ed625bd2c42ba2269ea8e77ed6df2e175d180bf966e4d27";
+    }
+    {
+      repository = "synthetic0x/Qwen4-35B-A3B-Heretic-GGUF";
+      revision = "a48af1560c0dc43d2269f7db183f138c12912fb8";
+      name = "Qwen4-35B-A3B-Heretic-IQ3_XXS.gguf";
+      sha256 = "f4463281b6579dd486ee896514caf79cf1c89c9860de67472d2bf0946055bf88";
+    }
+    {
+      repository = "synthetic0x/Qwen4-35B-A3B-Heretic-GGUF";
+      revision = "a48af1560c0dc43d2269f7db183f138c12912fb8";
+      name = "mmproj-Qwen4-35B-A3B-Heretic-BF16.gguf";
+      sha256 = "52b5772e3d014de618001015fda403c6ce68738bf244c4ee2f6bee2c2b2ac4d1";
+    }
+    {
       repository = "huihui-ai/Huihui-Qwen3.8-27B-abliterated-GGUF";
       revision = "c4b90228246aef7ecc6cb2be9d80575a911a0f3a";
       name = "Huihui-Qwen3.8-27B-abliterated-Underdog-Saluki-Swift-1.5-IQ2.gguf";
@@ -117,6 +141,11 @@ in
   # not fit beside its 10.8 GB weights in 16 GB VRAM; 64k at q8_0 does. The MTP
   # head stays idle: its draft context runs ROCm out of memory at 64k.
   # The 2-bit Saluki build (7.4 GiB) frees enough VRAM for 128k at q8_0.
+  # Qwen4-35B-A3B keeps its 20B n-gram table on disk (llama.cpp's default lazy
+  # mode), so only the core weights count against VRAM. Estimated, not measured:
+  # IQ3_XXS ~12.9 GiB leaves no room for the MTP head (~1.2 GiB plus its own
+  # context), so speed rides on IQ2_M + MTP and quality on IQ3_XXS without it.
+  # The vision projector (~0.9 GiB) is downloaded but left out of both for now.
   environment.etc."llama/models.ini".text = ''
     version = 1
 
@@ -178,6 +207,33 @@ in
     ctx-size = 65536
     cache-type-k = q8_0
     cache-type-v = q8_0
+
+    [qwen4-35b-abliterated]
+    model = ${modelDir}/Qwen4-35B-A3B-Heretic-IQ2_M.gguf
+    model-draft = ${modelDir}/mtp-Qwen4-35B-A3B-Heretic-Q4_K_M.gguf
+    spec-type = draft-mtp
+    spec-draft-n-max = 2
+    gpu-layers = 99
+    fit = off
+    ctx-size = 65536
+    cache-type-k = q8_0
+    cache-type-v = q8_0
+    cache-type-k-draft = q8_0
+    cache-type-v-draft = q8_0
+    batch-size = 2048
+    ubatch-size = 512
+    backend-sampling = true
+    temp = 1.0
+
+    [qwen4-35b-abliterated-iq3]
+    model = ${modelDir}/Qwen4-35B-A3B-Heretic-IQ3_XXS.gguf
+    gpu-layers = 99
+    fit = off
+    ctx-size = 65536
+    batch-size = 2048
+    ubatch-size = 512
+    backend-sampling = true
+    temp = 1.0
 
     [qwopus3.5-9b-coder]
     model = ${modelDir}/Qwopus3.5-9B-coder-Exp-Q8_0.gguf

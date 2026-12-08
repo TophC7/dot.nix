@@ -9,8 +9,13 @@ let
   axome = secrets.service.sworm;
 in
 {
+  # The server reads the user's Axome config like the desktop app; home.nix writes settings.jsonc.
   imports = [
     inputs.axome.nixosModules.axome-server
+  ]
+  ++ lib.features [
+    "axome/guidance"
+    "axome/models"
   ];
 
   services.axome-server = {

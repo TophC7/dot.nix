@@ -40,8 +40,6 @@
 
     kernelParams = [
       "amdgpu.dcdebugmask=0x10" # AMD GPU support
-      "pcie_aspm=off"
-      "pci=noaer" # Disable PCIe Advanced Error Reporting
       "igc.IntMode=1" # Use MSI mode instead of MSI-X
     ];
 
