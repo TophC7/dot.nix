@@ -105,15 +105,6 @@
         # Static host entries (for hosts not using DHCP)
         "/nimbus/10.2.2.2" # Nimbus uses static IP
         "/nimbus.ryot.local/10.2.2.2" # Alternative FQDN
-
-        # Minecraft server (zebes)
-        "/mc.goldenlemon.cc/10.3.3.3"
-      ];
-
-      # SRV records
-      srv-host = [
-        # Minecraft server
-        "_minecraft._tcp.mc,mc.goldenlemon.cc,25565,0,0"
       ];
 
       # Disable DNSSEC validation (causes SERVFAIL issues)

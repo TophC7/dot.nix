@@ -20,19 +20,20 @@ in
       enableDebugLogs = true;
       extraLegoFlags = [
         "--dns.resolvers=1.1.1.1:53,8.8.8.8:53"
-        "--dns.propagation-wait=60s" # Wait for 60 seconds for DNS propagation
-        "--dns-timeout=60"
+        # lego v5 flag names
+        "--dns.propagation.wait=60s" # Skip propagation checks, just wait 60 seconds
+        "--dns.timeout=60"
         "--http-timeout=60"
       ];
     };
     certs = {
-      "goldenlemon.cc" = {
-        extraDomainNames = [ "*.goldenlemon.cc" ];
+      "axognosis.dev" = {
+        extraDomainNames = [ "*.axognosis.dev" ];
       };
 
-      # "kwahson.com" = {
-      #   extraDomainNames = [ "*.kwahson.com" ];
-      # };
+      "axome.foo" = {
+        extraDomainNames = [ "*.axome.foo" ];
+      };
 
       "kwahson.xyz" = {
         extraDomainNames = [ "*.kwahson.xyz" ];

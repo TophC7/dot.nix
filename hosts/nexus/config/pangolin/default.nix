@@ -27,10 +27,6 @@ let
         base_domain: "toph.cc"
         cert_resolver: "letsencrypt"
         prefer_wildcard_cert: true
-      domain3:
-        base_domain: "goldenlemon.cc"
-        cert_resolver: "letsencrypt"
-        prefer_wildcard_cert: true
       domain4:
         base_domain: "kwahson.xyz"
         cert_resolver: "letsencrypt"
