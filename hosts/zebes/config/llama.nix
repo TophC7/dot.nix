@@ -36,10 +36,7 @@ in
   services.llama-cpp = {
     enable = true;
     # Vulkan for Qwen4-35B-A3B: on RDNA3, Vulkan decodes MoE models well ahead of
-    # ROCm (W7800 Vulkan 73 t/s vs W7900 ROCm 54 t/s, day-one reports). The cost
-    # lands on the Qwen3.8-27B presets: Vulkan's flash attention over a q8_0 KV
-    # cache collapses with depth (prompt processing 283 → 69 t/s at 32k), where
-    # ROCm held 752 → 537 t/s. Revert to `pkgs.llama-cpp-rocm` for the 27B.
+    # ROCm (W7800 Vulkan 73 t/s vs W7900 ROCm 54 t/s, day-one reports).
     package = llama-cpp;
     settings = {
       host = host.ip;

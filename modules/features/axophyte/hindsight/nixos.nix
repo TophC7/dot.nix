@@ -4,6 +4,7 @@
 # (health check /api/health). Extraction runs on Zebes' resident llama.cpp model.
 { hosts, secrets, ... }:
 let
+  zebes = import ../_zebes-models.nix hosts;
   key = secrets.service.hindsight.API_KEY;
 in
 {
@@ -22,12 +23,12 @@ in
         HINDSIGHT_CP_DATAPLANE_API_KEY = key;
 
         # One request at a time: Zebes' llama-server runs a single slot shared with
-        # Axophyte (Discord and Pi Web). Qwen3.8's template honors enable_thinking = false
+        # Axophyte (Discord and Pi Web). Qwen4's template honors enable_thinking = false
         # (see ../_zebes-models.nix), so thinking stays off.
         HINDSIGHT_API_LLM_PROVIDER = "openai";
-        HINDSIGHT_API_LLM_BASE_URL = "http://${hosts.zebes.ip}:11434/v1";
+        HINDSIGHT_API_LLM_BASE_URL = zebes.baseUrl;
         HINDSIGHT_API_LLM_API_KEY = "none";
-        HINDSIGHT_API_LLM_MODEL = "qwen3.8-27b-abliterated";
+        HINDSIGHT_API_LLM_MODEL = zebes.defaultModel;
         HINDSIGHT_API_LLM_EXTRA_BODY = builtins.toJSON { chat_template_kwargs.enable_thinking = false; };
         HINDSIGHT_API_LLM_MAX_CONCURRENT = "1";
         HINDSIGHT_API_LLM_TIMEOUT = "600";

@@ -4,10 +4,12 @@
   pkgs,
   secrets,
   host,
+  hosts,
   ...
 }:
 let
   axophyte = inputs.axophyte.packages.${pkgs.stdenv.hostPlatform.system}.chat;
+  zebes = import ../_zebes-models.nix hosts;
   creds = secrets.service.discord.axophyte;
   # Guild ID → Axophyte's forum there, or null for mentions and replies only.
   servers = {
@@ -29,7 +31,7 @@ in
       AXO_TAVILY_KEY = creds.tavily;
       AXO_SERVERS = builtins.toJSON servers;
       AXO_LLAMA_URL = "http://${host.ip}:11434";
-      AXO_MODEL = "qwen3.8-27b-abliterated";
+      AXO_MODEL = zebes.defaultModel;
       AXO_AUTH_FILE = "/var/lib/axophyte/auth.json";
       HOME = "/var/lib/axophyte";
     }

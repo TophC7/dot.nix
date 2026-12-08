@@ -144,7 +144,7 @@ in
             echo '{}' > "$file"
           end
         end
-        ${lib.getExe pkgs.jq} --arg pkg "${axophyte}" '{ defaultProvider: "zebes", defaultModel: "qwen3.8-27b-abliterated", defaultThinkingLevel: "low" } + . | .defaultTools = ["+grep", "+find", "+ls", "+codemode", "+tool_search"] | .packages = (((.packages // []) | map(select((type == "string" and (endswith("-axo-web") or endswith("-axophyte-pi"))) | not))) + [$pkg])' "$agentDir/settings.json" > "$agentDir/settings.json.tmp"
+        ${lib.getExe pkgs.jq} --arg pkg "${axophyte}" --arg model "${zebes.defaultModel}" --argjson localModels '${builtins.toJSON (map (m: m.id) zebes.models)}' '{ defaultProvider: "zebes", defaultModel: $model, defaultThinkingLevel: "low" } + . | if .defaultProvider == "zebes" and (.defaultModel as $id | $localModels | index($id) == null) then .defaultModel = $model else . end | .defaultTools = ["+grep", "+find", "+ls", "+codemode", "+tool_search"] | .packages = (((.packages // []) | map(select((type == "string" and (endswith("-axo-web") or endswith("-axophyte-pi"))) | not))) + [$pkg])' "$agentDir/settings.json" > "$agentDir/settings.json.tmp"
         and ${pkgs.coreutils}/bin/mv "$agentDir/settings.json.tmp" "$agentDir/settings.json"
         # Pi Web's built-in subagents are off until this switch is set.
         ${lib.getExe pkgs.jq} '{ builtInEnabled: true } + .' "$agentDir/agents/settings.json" > "$agentDir/agents/settings.json.tmp"
