@@ -24,7 +24,7 @@ in
     wants = [ "network-online.target" ];
     after = [
       "network-online.target"
-      "llama-cpp.service"
+      "polystrata.service"
     ];
     environment = {
       AXO_DISCORD_TOKEN = creds.token;
@@ -83,7 +83,7 @@ in
         "-/tank"
         "-/store"
       ];
-      # Public internet (Discord, model providers, and Tavily), DNS and llama.cpp only.
+      # Public internet (Discord, model providers, and Tavily), DNS and the local model server only.
       IPAddressDeny = [
         "localhost"
         "link-local"

@@ -1,0 +1,27 @@
+diff --git a/terminal/serve/server.py b/terminal/serve/server.py
+index c7d3966..42cfb8d 100644
+--- a/terminal/serve/server.py
++++ b/terminal/serve/server.py
+@@ -9659,6 +9659,8 @@ def make_handler(svc: Service):
+                     self._anthropic(req)
+                 elif path == "/v1/messages/count_tokens":
+                     self._count_tokens(req)
++                elif path == "/v1/chat/completions/input_tokens":
++                    self._count_openai_tokens(req)
+                 elif path == "/v1/images/generations":
+                     self._images(req)
+                 else:
+@@ -10462,6 +10464,13 @@ def make_handler(svc: Service):
+             check_request_sampling(req)                       # ... likewise a sampling field of the wrong type
+             self._json(200, {"input_tokens": len(counter.encode_prompt(messages, tools, kw, store=False))})
+ 
++        def _count_openai_tokens(self, req):
++            """llama-server's token count for an OpenAI chat request (/v1/chat/completions/input_tokens): the prompt
++            this server would read for it, rendered and tokenized, as _count_tokens does for Anthropic's."""
++            counter = svc.counter_for(req.get("model"))
++            messages, tools, kw = openai_to_messages(counter.with_shared(req, "openai"))
++            self._json(200, {"input_tokens": len(counter.encode_prompt(messages, tools, kw, store=False))})
++
+         def _anthropic(self, req):
+             svc.load()
+             req = svc.with_shared(req, "anthropic")

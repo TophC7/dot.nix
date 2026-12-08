@@ -175,9 +175,9 @@ let
       };
     }
     // {
-      # Local inference on Zebes (llama-server, router mode).
+      # Local inference on Zebes (PolyStrata, one resident model).
       #
-      # llama-server serves unauthenticated, and `auth: none` is what waives OMP's
+      # PolyStrata serves unauthenticated, and `auth: none` is what waives OMP's
       # apiKey requirement for a custom provider — no placeholder key needed.
       #
       # The private-range baseUrl is load-bearing, not laziness: OMP keys its

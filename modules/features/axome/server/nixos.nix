@@ -7,6 +7,7 @@
 }:
 let
   axome = secrets.service.sworm;
+  numesKey = secrets.service.models.NUMES_API_KEY or "";
 in
 {
   # The server reads the user's Axome config like the desktop app; home.nix writes settings.jsonc.
@@ -30,6 +31,12 @@ in
       openFirewall = true;
       listen = "0.0.0.0:7421";
     };
+  };
+
+  # models.jsonc reads `$NUMES_API_KEY`; a system service doesn't get the session
+  # variables the agents feature exports, so pass it here.
+  systemd.services.axome-server.environment = lib.mkIf (numesKey != "") {
+    NUMES_API_KEY = numesKey;
   };
 
   # Copied, not linked: axome, like ssh, refuses keys other users can read.

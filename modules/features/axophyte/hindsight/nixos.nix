@@ -1,7 +1,7 @@
 # Hindsight agent memory (vectorize-io/hindsight, embedded Postgres) shared by Axophyte's code
 # host (OMP) and web chat (Pi Web). API on :8888 (LAN, API-key auth); control plane on
 # localhost:9999, published by Pangolin as memory.ryot.foo through the host-network newt
-# (health check /api/health). Extraction runs on Zebes' resident llama.cpp model.
+# (health check /api/health). Extraction runs on Zebes' resident PolyStrata model.
 { hosts, secrets, ... }:
 let
   zebes = import ../_zebes-models.nix hosts;
@@ -22,7 +22,7 @@ in
         HINDSIGHT_CP_DATAPLANE_API_URL = "http://localhost:8888";
         HINDSIGHT_CP_DATAPLANE_API_KEY = key;
 
-        # One request at a time: Zebes' llama-server runs a single slot shared with
+        # One request at a time: Zebes' PolyStrata runs a single slot shared with
         # Axophyte (Discord and Pi Web). Qwen4's template honors enable_thinking = false
         # (see ../_zebes-models.nix), so thinking stays off.
         HINDSIGHT_API_LLM_PROVIDER = "openai";
