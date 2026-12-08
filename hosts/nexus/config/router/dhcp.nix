@@ -1,10 +1,31 @@
 {
-  config,
+  host,
+  hosts,
   lib,
-  pkgs,
   ...
 }:
+let
+  domain = "ryot.local";
 
+  # Interfaces dnsmasq serves (besides loopback); one per network nexus routes
+  lanInterfaces = [
+    "enp2s0" # RUNE
+    "enp3s0" # ZEBES
+    "enp4s0" # NIMBUS
+    "wg-vpn" # WireGuard VPN interface
+  ];
+
+  # Nexus answers with its address on whichever network asked (see localise-queries)
+  nexusNames = lib.concatMap (iface: [
+    "${host.hostName},${iface}/4"
+    "${host.hostName}.${domain},${iface}/4"
+  ]) lanInterfaces;
+
+  # Every other host with a static LAN IP gets a name, whether or not it holds a DHCP lease
+  hostRecords = lib.mapAttrsToList (name: spec: "${name},${name}.${domain},${spec.ip}") (
+    lib.filterAttrs (name: spec: name != host.hostName && (spec.ip or null) != null) hosts
+  );
+in
 {
   # DNSMasq for DHCP and DNS
   services.dnsmasq = {
@@ -17,10 +38,19 @@
       bogus-priv = true;
       no-resolv = true;
 
+      # Don't serve nexus's /etc/hosts: it maps the hostname to 127.0.0.2,
+      # which sends every client back to itself
+      no-hosts = true;
+
       # Local domain
-      local = "/ryot.local/";
-      domain = "ryot.local";
+      local = "/${domain}/";
+      inherit domain;
       expand-hosts = true;
+
+      # Host names (nexus resolves to its IP on the asker's network)
+      localise-queries = true;
+      interface-name = nexusNames;
+      host-record = hostRecords;
 
       # DNS settings
       cache-size = 1000;
@@ -31,13 +61,7 @@
       ];
 
       # Listen on all internal interfaces + localhost
-      interface = [
-        "lo" # Loopback
-        "enp2s0" # RUNE
-        "enp3s0" # ZEBES
-        "enp4s0" # NIMBUS
-        "wg-vpn" # WireGuard VPN interface
-      ];
+      interface = [ "lo" ] ++ lanInterfaces;
 
       # Bind to interfaces only (security)
       bind-interfaces = true;
@@ -74,12 +98,6 @@
 
       # Custom DNS entries
       address = [
-        # Router/gateway accessible from each network with correct gateway IP
-        "/router.ryot.local/10.4.4.1" # RUNE
-        "/router.ryot.local/10.3.3.1" # ZEBES
-        "/router.ryot.local/10.2.2.1" # NIMBUS
-        "/router.ryot.local/10.10.0.1" # VPN
-
         # AdGuard web UI
         "/adguard.ryot.foo/10.4.4.1" # RUNE
         "/adguard.ryot.foo/10.3.3.1" # ZEBES
@@ -101,10 +119,6 @@
         # Direct local host access
         "/gerbil.ryot.local/10.1.1.11"
         "/pangolin.ryot.local/10.1.1.10"
-
-        # Static host entries (for hosts not using DHCP)
-        "/nimbus/10.2.2.2" # Nimbus uses static IP
-        "/nimbus.ryot.local/10.2.2.2" # Alternative FQDN
       ];
 
       # Disable DNSSEC validation (causes SERVFAIL issues)

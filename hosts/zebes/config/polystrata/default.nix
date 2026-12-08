@@ -22,6 +22,7 @@ let
   modelDir = "/store/llama/models";
   stateDir = "/var/lib/polystrata";
   model = "${modelDir}/Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00001-of-00002.gguf";
+  mmproj = "${modelDir}/mmproj-Qwen4-35B-A3B-BF16.gguf";
   tokenizer = "${stateDir}/tokenizer";
 
   files = [
@@ -41,6 +42,13 @@ let
       name = "Qwen4-35B-A3B-ngram-Q8_0.gguf";
       sha256 = "537fac733dd303202d4d13e517fd27eb0726b4e6452a45ae6540fa5db067ba0e";
       links = [ "Qwen4-35B-A3B-GSQ-RCO-IQ3_XXS-00002-of-00002.gguf" ];
+    }
+    # Vision projector (Qwen4's image tower), read by the CPU picture reader.
+    {
+      repository = "ISTA-DASLab/Qwen4-35B-A3B-GSQ-RCO-GGUF";
+      revision = "44ffdcf79f095f919c39039aec829d7591813fe9";
+      name = "mmproj-Qwen4-35B-A3B-BF16.gguf";
+      sha256 = "93d26db1c905ea7fe0635cd85ff7622c477b94dc5d6fbe3f9926a14ad123d69a";
     }
   ];
 
@@ -68,6 +76,11 @@ let
           --show-error \
           --silent \
           "https://huggingface.co/${file.repository}/resolve/${file.revision}/${file.path or ""}${file.name}"
+        # A dropped connection keeps the partial file: the unit's next attempt resumes it.
+        or begin
+          echo "${file.name}: download interrupted, retrying later" >&2
+          exit 1
+        end
 
         if not valid "${file.sha256}" "$partial"
           echo "${file.name} failed SHA-256 verification" >&2
@@ -143,6 +156,17 @@ let
       host = host.ip;
       inherit port;
       open_browser = false;
+      # Images on the CPU: no VRAM taken from the experts. Started with the first picture
+      # (elastic) and capped at 300 tokens a picture, upstream's CPU default; more tokens
+      # read finer detail but take seconds longer per image.
+      vision = {
+        exe = "${polystrata}/${polystrata.vision}";
+        inherit mmproj model;
+        gpu = false;
+        elastic = true;
+        max_tokens = 300;
+        threads = 6;
+      };
     }
   );
 in
@@ -162,6 +186,11 @@ in
         ExecStart = provision;
         RemainAfterExit = true;
         TimeoutStartSec = "2h";
+        # Ride out network outages: retry until the files are in. `direct` keeps the
+        # server's start job waiting through the retries instead of failing it.
+        Restart = "on-failure";
+        RestartSec = "1min";
+        RestartMode = "direct";
       };
     };
 

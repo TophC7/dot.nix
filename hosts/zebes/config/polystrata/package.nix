@@ -82,10 +82,18 @@ stdenv.mkDerivation {
     "strata-device"
   ];
 
+  # The picture reader is its own CPU program (AVX2 baseline, no GPU); the server starts it
+  # for the first image and feeds its embeddings to the engine.
+  postBuild = ''
+    cmake -S ../terminal/tools/vision -B vision -G Ninja \
+      -DCMAKE_BUILD_TYPE=Release -DSTRATA_PORTABLE=ON
+    cmake --build vision --target strata-vision
+  '';
+
   installPhase = ''
     runHook preInstall
 
-    install -Dm755 -t $out/libexec/polystrata strata-poly strata-device
+    install -Dm755 -t $out/libexec/polystrata strata-poly strata-device vision/bin/strata-vision
     mkdir -p $out/share/polystrata
     cp -r ../terminal $out/share/polystrata/terminal
 
@@ -100,7 +108,10 @@ stdenv.mkDerivation {
     runHook postInstall
   '';
 
-  passthru.engine = "libexec/polystrata/strata-poly";
+  passthru = {
+    engine = "libexec/polystrata/strata-poly";
+    vision = "libexec/polystrata/strata-vision";
+  };
 
   meta = {
     description = "Local MoE inference engine and server (strata-poly, HIP)";
