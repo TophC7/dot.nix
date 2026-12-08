@@ -22,10 +22,6 @@
         name = "⛏️ Minecraft";
       }
       {
-        path = "/repo/psynk";
-        name = "💻 Psynk.ai";
-      }
-      {
         path = "/store";
         name = "🐳 Store";
       }
@@ -47,7 +43,6 @@
       "/repo" = "folder-git";
       "/repo/Minecraft" = "folder-development";
       "/repo/Nix" = "folder-linux";
-      "/repo/psynk" = "folder-development";
       "/steam" = "folder-steam";
       "/store" = "folder-docker";
       "/tank" = "folder-cd";

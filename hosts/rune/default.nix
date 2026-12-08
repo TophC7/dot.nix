@@ -9,7 +9,6 @@
   inputs,
   lib,
   pkgs,
-  secrets,
   host,
   ...
 }:
@@ -56,26 +55,6 @@
 
   networking = {
     enableIPv6 = false;
-  };
-
-  ## Nix configuration for private cache authentication ##
-  nix.settings = {
-    # Add private cache substituter only for norion
-    substituters = [
-      "https://psynk-private.cachix.org"
-    ];
-    trusted-public-keys = [
-      "psynk-private.cachix.org-1:Kv9E2th/8t6kItQHl3hJVgWaaJTcPhvC63XAie2aAz4="
-    ];
-    # Generate netrc file from secrets for authentication
-    netrc-file = pkgs.writeText "netrc" ''
-      machine psynk-private.cachix.org password ${secrets.service.cachix.token}
-    '';
-  };
-
-  ## Environment variables for Cachix authentication ##
-  environment.sessionVariables = {
-    CACHIX_AUTH_TOKEN = secrets.service.cachix.token;
   };
 
   ## System-wide packages ##

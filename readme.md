@@ -19,7 +19,7 @@ Every machine has a designated role, managed declaratively from this repository.
 | Host | Form | Hardware | Role & Highlights |
 | :--- | :--- | :--- | :--- |
 | **rune** | Workstation | Ryzen 9 7900X3D<br>Radeon RX 9070 XT<br>32GB RAM | **Primary battle station.** Niri Wayland compositor + Pana desktop, Switch 2 controllers (`play.switch2Controllers`), Waydroid, Solaar, full homelab NFS mounts. |
-| **norion** | Laptop | Lenovo ThinkPad P14s Gen 6<br>Ryzen AI 9 HX PRO 370<br>64GB RAM | **Mobile workstation.** GNOME, private Cachix cache (`psynk-private`), WireGuard roaming VPN, homelab NFS mounts. |
+| **norion** | Laptop | Lenovo ThinkPad P14s Gen 6<br>Ryzen AI 9 HX PRO 370<br>64GB RAM | **Mobile workstation.** GNOME, WireGuard roaming VPN, homelab NFS mounts. |
 | **meowl** | SFF Desktop | Dell OptiPlex 3080<br>Intel Core i5-10505<br>GeForce RTX 3050 6GB OEM | **Always-on desktop & game streamer.** GNOME, Sunshine streaming host for remote play, Newt zero-trust tunnel. |
 | **nimbus** | NAS & Builder | Ryzen 7 5700X<br>32GB RAM | **Storage backbone & remote builder.** ZFS + BTRFS storage pools, NFS exports (`/tank`, `/fast`, `/repo`), Explorer file server, PocketBase, dedicated SSH remote builder for `bonk`, nightly host builds retained locally (no HTTP binary cache). |
 | **zebes** | Homelab | Ryzen 5 5600G<br>Radeon RX 7900 GRE<br>32GB RAM | **Compute & AI engine.** `llama-cpp` LLM inference with Vulkan acceleration, Komodo container orchestration core, dedicated game servers (Minecraft, Astroneer, Enshrouded). |
