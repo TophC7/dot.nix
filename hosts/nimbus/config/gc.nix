@@ -7,8 +7,8 @@
 }:
 let
   # Every generation pins its full build closure (keep-outputs below), so the
-  # count, not age, bounds the store. 10 covers ~2 weeks of nightly kernels.
-  keepGenerations = 10;
+  # count, not age, bounds the store. Each costs ~16-20G of closure.
+  keepGenerations = 5;
   nix = config.nix.package;
   storeCleanup = pkgs.writeScript "host-builder-store-cleanup" ''
     #!${lib.getExe pkgs.fish} --no-config

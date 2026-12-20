@@ -202,7 +202,7 @@
   swapDevices = [
     {
       device = "/swap/swapfile";
-      size = 32768; # 32GB swap for remote builder compiler bursts
+      size = 8192; # 8GB overflow behind zram for remote builder compiler bursts
     }
   ];
 

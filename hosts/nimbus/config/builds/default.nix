@@ -47,8 +47,8 @@ in
       HOME = "/home/${user}";
       HOST_BUILD_STATE = "/var/lib/host-builder";
       HOST_BUILD_SYSTEM = pkgs.stdenv.hostPlatform.system;
-      # Throwaway/loaner hosts: nothing consumes their closures from the cache.
-      HOST_BUILD_SKIP = "meowl vm";
+      # Hosts nothing consumes from the cache.
+      HOST_BUILD_SKIP = "meowl norion vm";
       # Store cleanup runs first (../gc.nix); refuse to start a build below this.
       HOST_BUILD_MIN_FREE_GIB = "30";
       HOST_BUILD_MIX_REPO = mixRepo;

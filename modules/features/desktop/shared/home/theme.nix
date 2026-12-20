@@ -112,6 +112,10 @@ in
     # options are disabled when using the system pkgs.
     {
       stylix.overlays.enable = lib.mkDefault false;
+
+      # We track stylix master against Home Manager master; stylix's release
+      # string lags HM's, so this check only ever reports that lag.
+      stylix.enableReleaseChecks = false;
     }
 
     # Feed pana's typed Material template into the shared matugen run — only
@@ -152,6 +156,12 @@ in
           };
           vscode.enable = lib.mkDefault false;
 
+          # Zen profiles aren't Home Manager-managed, so this target has nothing
+          # to style (and warns about it).
+          zen-browser.enable = false;
+          # Unused, and still writes the pre-rename river option (warns).
+          river.enable = false;
+
           # Terminal colors come from pana's ANSI16, not stylix.
           ghostty.enable = false;
           fish.enable = false;
@@ -168,6 +178,7 @@ in
       '';
 
       home.pointerCursor = lib.mkIf (cfg.pointer != null) {
+        enable = true;
         gtk.enable = lib.mkDefault true;
         package = cfg.pointer.package;
         name = cfg.pointer.name;

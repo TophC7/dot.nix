@@ -3,11 +3,18 @@
   secrets,
   lib,
   host,
+  hosts,
   ...
 }:
 let
-  axome = secrets.service.sworm;
-  numesKey = secrets.service.models.NUMES_API_KEY or "";
+  machines = import ../_machines.nix {
+    inherit
+      lib
+      secrets
+      host
+      hosts
+      ;
+  };
 in
 {
   # The server reads the user's Axome config like the desktop app; home.nix writes settings.jsonc.
@@ -25,23 +32,19 @@ in
     openFirewall = true;
     listen = "0.0.0.0:7420";
     identityFile = "/etc/axome/server.pem";
-    authorizedKeys = lib.mapAttrsToList (name: client: "${client.fingerprint} ${name}") axome.clients;
+    inherit (machines) authorizedKeys;
     web = {
       enable = true;
       openFirewall = true;
       listen = "0.0.0.0:7421";
+      # The page answers only to localhost and the origins listed here.
+      allowedOrigins = [ "https://axome.ryot.foo" ];
     };
-  };
-
-  # models.jsonc reads `$NUMES_API_KEY`; a system service doesn't get the session
-  # variables the agents feature exports, so pass it here.
-  systemd.services.axome-server.environment = lib.mkIf (numesKey != "") {
-    NUMES_API_KEY = numesKey;
   };
 
   # Copied, not linked: axome, like ssh, refuses keys other users can read.
   environment.etc."axome/server.pem" = {
-    text = axome.server.key;
+    text = machines.self.key;
     mode = "0600";
     user = host.user.name;
   };

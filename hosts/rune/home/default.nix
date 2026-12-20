@@ -26,7 +26,7 @@
     ## Media ##
     ffmpeg_8-full
     spotify
-    spotifast
+    inputs.spotifast.packages.${host.system}.default
     gpu-screen-recorder-gtk
     moonlight-qt
     vlc
@@ -39,6 +39,10 @@
     ## Tools ##
     remmina
     solaar
+
+    ## Agents ##
+    inputs.llm-agents.packages.${host.system}.t3code
+    inputs.llm-agents.packages.${host.system}.t3code-desktop
 
     # Web Dev
     gh

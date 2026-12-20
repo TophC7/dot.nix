@@ -20,7 +20,6 @@
       font-family = lib.mkDefault "Monocraft Nerd Font";
       font-size = lib.mkDefault "11";
       background-opacity = lib.mkDefault "0.85";
-      keybind = lib.mkDefault ''shift+enter=text:\x1b\r'';
       window-height = lib.mkDefault 45;
       window-width = lib.mkDefault 145;
       window-inherit-working-directory = lib.mkDefault true;

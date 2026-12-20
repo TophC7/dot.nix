@@ -18,7 +18,6 @@ in
     alsa.support32Bit = true;
     pulse.enable = true;
     wireplumber.enable = true;
-    jack.enable = true;
 
     extraConfig = {
       # Low-latency PipeWire configuration
