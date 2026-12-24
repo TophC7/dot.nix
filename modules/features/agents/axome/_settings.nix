@@ -10,8 +10,8 @@
   ...
 }:
 let
-  zebes = import ../axophyte/_zebes-models.nix hosts;
-  machines = import ./_machines.nix {
+  zebes = import ../_zebes-models.nix hosts;
+  axomeMachines = import ./_machines.nix {
     inherit
       lib
       secrets
@@ -23,28 +23,31 @@ in
 {
   imports = [
     inputs.axome.homeManagerModules.default
+    ./_axophyte.nix
+    ./_models.nix
   ];
 
   programs.axome.settings = {
-    inherit (machines) remotes;
+    inherit (axomeMachines) machines;
     axo = {
       defaultAgent = "axophyte";
-      # Linked by axome/guidance.
+      # Linked by _axophyte.nix.
       extensions = [ { id = "axophyte"; } ];
       # Project extensions live in each repo's .axome/axo/extensions.
       projectExtensions."/repo/rust/Axome" = [ { id = "bun-only"; } ];
       webSearch.providers = [
-        "openai-codex"
-        "anthropic"
+        "agy"
         "parallel"
       ];
+      agy.enabled = true;
+      subagents.maxTurns = 65;
       docs.retentionDays = 60;
-      defaultModel = "anthropic-auth/claude-opus-5-5:medium";
+      defaultModel = "agy/gemini-4-neon:medium";
       modelRoles = {
-        reason = "anthropic-auth/claude-fable-5-2:medium:standard";
-        work = "anthropic-auth/claude-opus-5-5:medium:standard";
-        dash = "openai-codex/gpt-6.2-sol:low:fast";
-        memory = "openai-codex/gpt-6.1-terra:low:standard";
+        reason = "pi-google-ai-ultra/gemini-4-neon:high";
+        work = "agy/gemini-helium:high";
+        dash = "agy/claude-opus-5-5:low";
+        memory = "agy/claude-sonnet-5-5:medium";
         local = "zebes/${zebes.defaultModel}:high";
       };
       pi = {
@@ -54,28 +57,13 @@ in
       modelPolicy = {
         block = [
           "google"
-          "anthropic"
           "deepseek/deepseek-v4-pro"
           "deepseek/deepseek-v4-flash"
-          "openai-codex/gpt-5.6-luna"
-          "openai-codex/gpt-6-luna"
-          "openai-codex/gpt-6-sol"
-          "openai-codex/gpt-6-astra"
-          "openai-codex/gpt-6.1-sol"
-          "openai-codex/gpt-6.2-astra"
-          "anthropic-auth/claude-fable-5"
-          "anthropic-auth/claude-fable-5-1"
-          "anthropic-auth/claude-haiku-4-5-20251001"
-          "anthropic-auth/claude-opus-4-5-20251101"
-          "anthropic-auth/claude-opus-4-6"
-          "anthropic-auth/claude-opus-4-7"
-          "anthropic-auth/claude-opus-4-8"
-          "anthropic-auth/claude-opus-5"
-          "anthropic-auth/claude-sonnet-4-6"
-          "anthropic-auth/claude-sonnet-5"
+          "pi-google-ai-ultra/gemini-4-hydrogen"
+          "agy/gemini-4-hydrogen"
+          "pi-google-ai-ultra/gemini-3.5-flash-lite"
         ];
-        # Pi's OpenRouter provider: free models only.
-        rules.providers.pi-openrouter.allow = [ ":free$" ];
+        rules.providers.pi-openrouter.allow = [ "openrouter/free" ];
       };
     };
     memory = {

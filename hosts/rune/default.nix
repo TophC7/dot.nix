@@ -32,7 +32,6 @@
       "docker"
       "gaming"
       "kb"
-      "komodo-periphery"
       "libvirt"
       "nvtop"
       "plymouth"
@@ -40,11 +39,12 @@
       "waydroid"
       "chromium"
       "agents"
+      "agents/agy"
+      "agents/axome"
       "vscode"
       "xdg"
       "helium"
       "zen"
-      "axome"
     ])
   ];
 

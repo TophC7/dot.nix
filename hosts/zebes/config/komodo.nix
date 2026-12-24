@@ -50,13 +50,12 @@ in
           "--init"
           "--network=${name}"
           "--network-alias=core"
-          "--pull=always"
           "--expose=9120"
         ];
       };
 
       "${name}-mongo" = {
-        image = "mongo";
+        image = "mongo:8.3";
         environment = env;
         volumes = [
           "${store}/mongo/config:/data/configdb:rw"

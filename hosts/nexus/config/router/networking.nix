@@ -108,7 +108,6 @@
 
   # Additional network tools
   environment.systemPackages = with pkgs; [
-    bridge-utils
     dnslookup
     dnsmasq
     dnsutils

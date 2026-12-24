@@ -48,7 +48,7 @@ in
     text = builtins.toJSON {
       theme = "axome";
       show_images = true;
-      project_colors = true;
+      folder_colors = true;
     };
     onChange = ''
       ${pkgs.coreutils}/bin/install -m 644 ${config.xdg.configHome}/axome/cli_source ${config.xdg.configHome}/axome/cli.json

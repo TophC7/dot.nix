@@ -92,11 +92,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1797560407,
-        "narHash": "sha256-WWHBs++vxCE5ZLcp/mhp0+Kzy3e2sqWAwtR1SJ697w0=",
+        "lastModified": 1798126812,
+        "narHash": "sha256-yDHhxFxLxRAhm8urqjTc4Fu6zUGjQl7dp9vfzr2zk/s=",
         "ref": "refs/heads/main",
-        "rev": "1d5a93cab593bd71cc29d9af453d97b9781f17f3",
-        "revCount": 30,
+        "rev": "bcdb5729af133957463b8aaecf7ba3ded77daeca",
+        "revCount": 31,
         "type": "git",
         "url": "file:///repo/misc/axophyte"
       },
@@ -343,27 +343,6 @@
       "original": {
         "owner": "Mic92",
         "repo": "bun2nix",
-        "type": "github"
-      }
-    },
-    "copyparty": {
-      "inputs": {
-        "flake-utils": "flake-utils_2",
-        "nixpkgs": [
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1796566465,
-        "narHash": "sha256-N/jDoUCHaGbZfc9jMjxAxjLsc0wbxWsF3ivWR41YOMQ=",
-        "owner": "9001",
-        "repo": "copyparty",
-        "rev": "c61965396b3f61c284fc90c49bd22672e2b91a00",
-        "type": "github"
-      },
-      "original": {
-        "owner": "9001",
-        "repo": "copyparty",
         "type": "github"
       }
     },
@@ -961,21 +940,6 @@
       }
     },
     "flake-utils_2": {
-      "locked": {
-        "lastModified": 1678901627,
-        "narHash": "sha256-U02riOqrKKzwjsxc/400XnElV+UtPUQWpANPlyazjH0=",
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "rev": "93a2b84fc4b70d9e089d029deacc3583435c2ed6",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "flake-utils",
-        "type": "github"
-      }
-    },
-    "flake-utils_3": {
       "inputs": {
         "systems": "systems_5"
       },
@@ -993,7 +957,7 @@
         "type": "github"
       }
     },
-    "flake-utils_4": {
+    "flake-utils_3": {
       "inputs": {
         "systems": "systems_6"
       },
@@ -1011,7 +975,7 @@
         "type": "github"
       }
     },
-    "flake-utils_5": {
+    "flake-utils_4": {
       "inputs": {
         "systems": "systems_11"
       },
@@ -1350,7 +1314,7 @@
     },
     "nautilus-my-computer": {
       "inputs": {
-        "flake-utils": "flake-utils_3",
+        "flake-utils": "flake-utils_2",
         "nixpkgs": [
           "nixpkgs"
         ]
@@ -1757,7 +1721,7 @@
       "inputs": {
         "ambxst": "ambxst",
         "crane": "crane_3",
-        "flake-utils": "flake-utils_4",
+        "flake-utils": "flake-utils_3",
         "ghostty": "ghostty",
         "home-manager": [
           "home-manager"
@@ -1867,7 +1831,6 @@
         "bard": "bard",
         "bedrock-on-linux": "bedrock-on-linux",
         "bonk": "bonk",
-        "copyparty": "copyparty",
         "dank-greeter": "dank-greeter",
         "dankMaterialShell": "dankMaterialShell",
         "dms-actions": "dms-actions",
@@ -2419,7 +2382,7 @@
     },
     "wayscope": {
       "inputs": {
-        "flake-utils": "flake-utils_5",
+        "flake-utils": "flake-utils_4",
         "nixpkgs": [
           "nixpkgs"
         ],

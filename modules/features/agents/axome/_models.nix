@@ -2,7 +2,7 @@
 # Linked, not copied: Axome only reads this file and reloads it when it changes.
 { hosts, lib, ... }:
 let
-  zebes = import ../../axophyte/_zebes-models.nix hosts;
+  zebes = import ../_zebes-models.nix hosts;
 
   # axo sends a level's mapped value, or its own name when unmapped; `null` drops the level.
   # Effort models keep only the levels their template takes; `off` disables thinking.

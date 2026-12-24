@@ -9,7 +9,7 @@
 }:
 let
   axophyte = inputs.axophyte.packages.${pkgs.stdenv.hostPlatform.system}.chat;
-  zebes = import ../_zebes-models.nix hosts;
+  zebes = import ../../../modules/features/agents/_zebes-models.nix hosts;
   creds = secrets.service.discord.axophyte;
   # Guild ID → Axophyte's forum there, or null for mentions and replies only.
   servers = {

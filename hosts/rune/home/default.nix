@@ -39,10 +39,7 @@
     ## Tools ##
     remmina
     solaar
-
-    ## Agents ##
-    inputs.llm-agents.packages.${host.system}.t3code
-    inputs.llm-agents.packages.${host.system}.t3code-desktop
+    inputs.llm-agents.packages.${host.system}.claude-desktop
 
     # Web Dev
     gh

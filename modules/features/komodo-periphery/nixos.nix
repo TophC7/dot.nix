@@ -6,22 +6,14 @@
   hosts,
   lib,
   pkgs,
-  secrets,
   ...
 }:
-let
-  passkey = secrets.service.komodo.PASSKEY;
-  user = host.user.name;
-in
 {
   services.komodo-periphery = {
     enable = true;
-    user = lib.mkDefault user;
+    user = lib.mkDefault host.user.name;
     group = lib.mkDefault "ryot";
     rootDirectory = lib.mkDefault "/ryot/komodo";
-
-    # Compatibility bridge while Core moves to v2 PKI authentication.
-    passkeyFiles = pkgs.writeText "komodo-passkeys" passkey;
 
     inbound = {
       ssl.enable = lib.mkDefault false;

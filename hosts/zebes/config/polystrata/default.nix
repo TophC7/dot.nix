@@ -15,7 +15,7 @@
 }:
 let
   polystrata = pkgs.callPackage ./package.nix { };
-  zebes = import ../../../../modules/features/axophyte/_zebes-models.nix { zebes = host; };
+  zebes = import ../../../../modules/features/agents/_zebes-models.nix { zebes = host; };
   served = lib.findFirst (m: m.id == zebes.defaultModel) null zebes.models;
 
   port = 11434;

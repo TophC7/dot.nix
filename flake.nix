@@ -162,11 +162,6 @@
 
     spotifast.url = "github:crmne/spotifast";
 
-    copyparty = {
-      url = "github:9001/copyparty";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     bonk = {
       # url = "github:tophc7/bonk";
       url = "git+file:///repo/rust/bonk";

@@ -29,7 +29,7 @@
     (lib.features [
       "acme"
       "agents"
-      "axophyte/chat"
+      "agents/agy"
       "bluetooth"
       "ddcutil"
       "docker"
