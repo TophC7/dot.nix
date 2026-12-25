@@ -8,6 +8,7 @@
         "enp2s0" # RUNE
         "enp3s0" # ZEBES
         "enp4s0" # NIMBUS
+        "enp0s13f0u1" # NORION (USB NIC)
         "wg-vpn" # WireGuard VPN interface
         "br-pangolin" # Pangolin Docker network
         "br-adguard" # AdGuard Docker network

@@ -79,19 +79,6 @@ _: {
           };
         };
 
-        norion = {
-          user = "toph";
-          ip = "10.2.2.4";
-          desktop = "gnome";
-          mounts = {
-            fast = true;
-            repo = true;
-            store = true;
-            tank = true;
-          };
-          vpn.address = "10.10.0.4/32";
-        };
-
         rune = {
           user = "toph";
           ip = "10.4.4.4";
@@ -125,6 +112,19 @@ _: {
           # Keep shared wallpapers and Git push URL rewriting on this server.
           isMinimal = false;
           mounts.store = true;
+        };
+
+        norion = {
+          user = "toph";
+          ip = "10.5.5.5";
+          isServer = true;
+          isMinimal = true;
+          mounts = {
+            fast = true;
+            repo = true;
+            store = true;
+            tank = true;
+          };
         };
 
         zebes = {

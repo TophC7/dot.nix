@@ -12,6 +12,7 @@ let
     "enp2s0" # RUNE
     "enp3s0" # ZEBES
     "enp4s0" # NIMBUS
+    "enp0s13f0u1" # NORION (USB NIC)
     "wg-vpn" # WireGuard VPN interface
   ];
 
@@ -63,8 +64,8 @@ in
       # Listen on all internal interfaces + localhost
       interface = [ "lo" ] ++ lanInterfaces;
 
-      # Bind to interfaces only (security)
-      bind-interfaces = true;
+      # Bind to listed interfaces only, and track hotplug/late interfaces (USB NIC, WireGuard)
+      bind-dynamic = true;
 
       # Also listen on VPN subnet
       listen-address = [
@@ -74,6 +75,8 @@ in
 
       # DHCP ranges for each network
       dhcp-range = [
+        # NORION network
+        "10.5.5.100,10.5.5.250,12h"
         # RUNE network
         "10.4.4.100,10.4.4.250,12h"
         # ZEBES network
@@ -92,25 +95,30 @@ in
 
         # NIMBUS network hosts
         "34:5A:60:58:1C:60,10.2.2.2,nimbus"
-        "C8:53:09:F9:63:7F,10.2.2.4,norion"
         "B0:4F:13:0F:AA:06,10.2.2.5,meowl"
+
+        # NORION network hosts
+        "9C:BF:0D:02:03:D8,10.5.5.5,norion"
       ];
 
       # Custom DNS entries
       address = [
         # AdGuard web UI
+        "/adguard.ryot.foo/10.5.5.1" # NORION
         "/adguard.ryot.foo/10.4.4.1" # RUNE
         "/adguard.ryot.foo/10.3.3.1" # ZEBES
         "/adguard.ryot.foo/10.2.2.1" # NIMBUS
         "/adguard.ryot.foo/10.10.0.1" # VPN
 
         # Pangolin web UI
+        "/pangolin.ryot.foo/10.5.5.1" # NORION
         "/pangolin.ryot.foo/10.4.4.1" # RUNE
         "/pangolin.ryot.foo/10.3.3.1" # ZEBES
         "/pangolin.ryot.foo/10.2.2.1" # NIMBUS
         "/pangolin.ryot.foo/10.10.0.1" # VPN
 
         # All *.ryot.foo domains via gerbil
+        "/.ryot.foo/10.5.5.1" # NORION
         "/.ryot.foo/10.4.4.1" # RUNE
         "/.ryot.foo/10.3.3.1" # ZEBES
         "/.ryot.foo/10.2.2.1" # NIMBUS

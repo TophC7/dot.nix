@@ -36,6 +36,7 @@ let
         "10.2.2.0/24" # NIMBUS network
         "10.3.3.0/24" # ZEBES network
         "10.4.4.0/24" # RUNE network
+        "10.5.5.0/24" # NORION network
       ]
   );
 in

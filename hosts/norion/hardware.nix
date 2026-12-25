@@ -1,10 +1,29 @@
+###############################################################
+#
+#  Norion - Hardware Configuration
+#  Framework Desktop (FRAMBMCP07)
+#  AMD Ryzen AI Max+ PRO 495 w/ Radeon 8065S, 192GB RAM
+#  2x 1TB Sandisk Optimus GX 7100 NVMe (BTRFS RAID0 data / RAID1 metadata)
+#
+###############################################################
+
 {
-  pkgs,
   config,
   lib,
+  pkgs,
   modulesPath,
   ...
 }:
+let
+  btrfsDevice = "/dev/disk/by-uuid/d217db71-fd68-4c58-ac5f-1f52a7143c49";
+  btrfsOptions = subvol: [
+    "subvol=${subvol}"
+    "compress=zstd:1"
+    "noatime"
+    "ssd"
+    "space_cache=v2"
+  ];
+in
 {
   imports = lib.flatten [
     (modulesPath + "/installer/scan/not-detected.nix")
@@ -15,7 +34,6 @@
     loader = {
       systemd-boot = {
         enable = true;
-        # When using plymouth, initrd can expand by a lot each time, so limit how many we keep around
         configurationLimit = lib.mkDefault 10;
       };
       efi.canTouchEfiVariables = true;
@@ -29,32 +47,15 @@
       availableKernelModules = [
         "nvme"
         "xhci_pci"
-        "ahci"
         "thunderbolt"
         "usb_storage"
         "usbhid"
         "sd_mod"
-        "tpm_crb"
-        "tpm_tis"
       ];
       kernelModules = [ ];
-
-      # LUKS encryption - unlocks the encrypted root partition
-      luks.devices."cryptroot" = {
-        device = "/dev/disk/by-uuid/cb373530-da5e-4960-86a7-137b139f08a1";
-        allowDiscards = true; # Enable TRIM for SSD performance
-        bypassWorkqueues = true; # Better SSD performance
-        crypttabExtraOpts = [
-          # Unlock from TPM when Secure Boot state matches enrolled PCR policy.
-          "tpm2-device=auto"
-        ];
-      };
+      supportedFilesystems = [ "btrfs" ];
     };
 
-    # Workaround for boot issues
-    kernelParams = [
-      "amdgpu.dcdebugmask=0x10"
-    ];
     kernelModules = [
       "kvm-amd"
       "amdgpu"
@@ -63,9 +64,6 @@
 
     # Enable BTRFS support
     supportedFilesystems = [ "btrfs" ];
-
-    # Allow running ARM binaries on x86_64; for Cross Compilation
-    binfmt.emulatedSystems = [ "aarch64-linux" ];
   };
 
   # BTRFS maintenance - monthly scrub to detect and fix errors
@@ -75,83 +73,40 @@
     fileSystems = [ "/" ];
   };
 
-  # For less permission issues with SSHFS
-  programs.fuse.userAllowOther = true;
-
   fileSystems = {
     "/" = {
-      device = "/dev/disk/by-uuid/349d3431-5c91-41e6-beca-69e774cd627b";
+      device = btrfsDevice;
       fsType = "btrfs";
-      options = [
-        "subvol=@"
-        "compress=zstd:3"
-        "noatime"
-        "ssd"
-        "space_cache=v2"
-      ];
+      options = btrfsOptions "@";
     };
 
     "/home" = {
-      device = "/dev/disk/by-uuid/349d3431-5c91-41e6-beca-69e774cd627b";
+      device = btrfsDevice;
       fsType = "btrfs";
-      options = [
-        "subvol=@home"
-        "compress=zstd:3"
-        "noatime"
-        "ssd"
-        "space_cache=v2"
-      ];
+      options = btrfsOptions "@home";
     };
 
     "/nix" = {
-      device = "/dev/disk/by-uuid/349d3431-5c91-41e6-beca-69e774cd627b";
+      device = btrfsDevice;
       fsType = "btrfs";
-      options = [
-        "subvol=@nix"
-        "compress=zstd:3"
-        "noatime"
-        "ssd"
-        "space_cache=v2"
-      ];
+      options = btrfsOptions "@nix";
     };
 
     "/var/log" = {
-      device = "/dev/disk/by-uuid/349d3431-5c91-41e6-beca-69e774cd627b";
+      device = btrfsDevice;
       fsType = "btrfs";
-      options = [
-        "subvol=@log"
-        "compress=zstd:3"
-        "noatime"
-        "ssd"
-        "space_cache=v2"
-      ];
-      neededForBoot = true; # Ensure logs are available early
+      options = btrfsOptions "@log";
+      neededForBoot = true;
     };
 
     "/.snapshots" = {
-      device = "/dev/disk/by-uuid/349d3431-5c91-41e6-beca-69e774cd627b";
+      device = btrfsDevice;
       fsType = "btrfs";
-      options = [
-        "subvol=@snapshots"
-        "compress=zstd:3"
-        "noatime"
-        "ssd"
-        "space_cache=v2"
-      ];
-    };
-
-    "/swap" = {
-      device = "/dev/disk/by-uuid/349d3431-5c91-41e6-beca-69e774cd627b";
-      fsType = "btrfs";
-      options = [
-        "subvol=@swap"
-        "noatime"
-        "ssd"
-      ];
+      options = btrfsOptions "@snapshots";
     };
 
     "/boot" = {
-      device = "/dev/disk/by-uuid/1E94-6484";
+      device = "/dev/disk/by-uuid/3381-415D";
       fsType = "vfat";
       options = [
         "fmask=0077"
@@ -160,10 +115,8 @@
     };
   };
 
-  # 64GB swapfile for hibernation support
-  swapDevices = [ { device = "/swap/swapfile"; } ];
+  swapDevices = [ ];
 
-  time.hardwareClockInLocalTime = true; # Fixes windows dual-boot time issues
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableAllFirmware;
 }

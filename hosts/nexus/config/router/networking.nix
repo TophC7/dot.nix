@@ -88,6 +88,21 @@
         ];
       };
 
+      ## NORION ## (10.5.5.0/24) - USB NIC
+      enp0s13f0u1 = {
+        ipv4.addresses = [
+          {
+            address = "10.5.5.1";
+            prefixLength = 24;
+          }
+        ];
+        ipv6.addresses = [
+          {
+            address = "fd30:3484:4f32:5::1";
+            prefixLength = 64;
+          }
+        ];
+      };
     };
 
     # DNS servers for the router itself
@@ -104,6 +119,12 @@
 
     # Enable DHCP client for WAN interfaces (override global setting)
     dhcpcd.enable = lib.mkForce true;
+  };
+
+  # Pin the Realtek USB NIC by MAC so USB bus/port enumeration changes won't rename it
+  systemd.network.links."10-usb-norion" = {
+    matchConfig.MACAddress = "00:e0:4c:4d:69:90";
+    linkConfig.Name = "enp0s13f0u1";
   };
 
   # Additional network tools
