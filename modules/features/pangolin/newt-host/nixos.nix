@@ -1,4 +1,5 @@
 {
+  host,
   lib,
   pkgs,
   secrets,
@@ -6,7 +7,7 @@
 }:
 let
   name = "newt-host";
-  env = secrets.service.newt-zebes-host;
+  env = secrets.service."newt-${host.hostName}-host";
   waitForPangolin = pkgs.writeScript "wait-for-pangolin" ''
     #!${lib.getExe pkgs.fish}
     set attempts 60

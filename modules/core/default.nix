@@ -151,6 +151,7 @@ in
       substituters = [
         "https://cache.nixos.org"
         "https://cache.numtide.com"
+        "https://gufo.cachix.org"
       ];
 
       # The daemon reads the private key at runtime; it never enters the Nix store.
@@ -161,6 +162,7 @@ in
       trusted-public-keys = [
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
+        "gufo.cachix.org-1:rfZe3n4lHINgyoACKzs5EthIZmBNvEyCCtufUpth0PE="
       ]
       ++ lib.optional (nimbusSigningKey != null) nimbusSigningKey;
     };

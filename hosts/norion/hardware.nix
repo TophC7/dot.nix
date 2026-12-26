@@ -40,8 +40,8 @@ in
       timeout = 3;
     };
 
-    # Use custom CachyOS kernel with ThinLTO, x86_64-v3, and BBR3
-    kernelPackages = pkgs.linuxPackages-ryot;
+    # Use cached CachyOS kernel from nimbus for initial install; switch back to linuxPackages-ryot once built
+    kernelPackages = pkgs.linuxPackages-ryot-zfs;
 
     initrd = {
       availableKernelModules = [
@@ -61,6 +61,13 @@ in
       "amdgpu"
     ];
     extraModulePackages = [ ];
+
+    # Expose 184 GiB of Norion's 188 GiB unified RAM (with 512 MiB BIOS UMA) to the GPU via GTT.
+    # Matches `gufo diagnose` recommendation (MemTotal - 4 GiB); GTT is dynamic, not statically reserved.
+    kernelParams = [
+      "amdgpu.gttsize=188430"
+      "ttm.pages_limit=48238080"
+    ];
 
     # Enable BTRFS support
     supportedFilesystems = [ "btrfs" ];

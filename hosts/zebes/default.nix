@@ -4,7 +4,7 @@
 #  NixOS running on Ryzen 5 5600G, RX 7900 GRE, 32GB RAM
 #
 #  Docker environment, Komodo, Game Servers, etc.
-#  AI environment, PolyStrata, Axophyte, etc.
+#  AI environment, ComfyUI, etc.
 #
 ###############################################################
 
@@ -36,6 +36,7 @@
       "nvtop"
       "komodo-periphery"
       "pangolin/newt"
+      "pangolin/newt-host"
     ])
   ];
 

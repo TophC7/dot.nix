@@ -27,6 +27,7 @@
     (lib.features [
       "docker"
       "pangolin/newt"
+      "pangolin/newt-host"
       "komodo-periphery"
       "agents"
       "agents/agy"

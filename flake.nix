@@ -176,6 +176,9 @@
     # Keep llm-agents' pinned nixpkgs: Numtide's prebuilt binaries are keyed to it.
     llm-agents.url = "github:numtide/llm-agents.nix";
 
+    # Keep gufo's pinned nixpkgs/ROCm 10.1: gufo.cachix.org prebuilt binaries are keyed to it.
+    gufo.url = "github:gufo-org/gufo";
+
     axome = {
       # url = "git+ssh://git@git.ryot.foo:222/toph/Axome.git";
       url = "git+file:///repo/rust/Axome";

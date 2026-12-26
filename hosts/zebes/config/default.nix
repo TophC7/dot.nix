@@ -6,6 +6,7 @@
   services.newt = {
     extraNetworks = [
       "ai-network"
+      "comfyui"
       "komodo"
       "explorer"
     ];

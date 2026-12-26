@@ -4,12 +4,12 @@
   pkgs,
   secrets,
   host,
-  hosts,
   ...
 }:
 let
+  enable = true;
   axophyte = inputs.axophyte.packages.${pkgs.stdenv.hostPlatform.system}.chat;
-  zebes = import ../../../modules/features/agents/_zebes-models.nix hosts;
+  norion = import ../../../modules/features/agents/_norion-models.nix { norion = host; };
   creds = secrets.service.discord.axophyte;
   # Guild ID → Axophyte's forum there, or null for mentions and replies only.
   servers = {
@@ -17,38 +17,25 @@ let
     "388046572581289985" = "1557624218861174854";
   };
 in
-{
+lib.mkIf enable {
   systemd.services.axophyte = {
     description = "Axophyte Discord forum chatbot";
     wantedBy = [ "multi-user.target" ];
     wants = [ "network-online.target" ];
     after = [
       "network-online.target"
-      "polystrata.service"
+      "gufo.service"
     ];
     environment = {
       AXO_DISCORD_TOKEN = creds.token;
       AXO_TAVILY_KEY = creds.tavily;
       AXO_SERVERS = builtins.toJSON servers;
-      AXO_LLAMA_URL = "http://${host.ip}:11434";
-      AXO_MODEL = zebes.defaultModel;
-      AXO_AUTH_FILE = "/var/lib/axophyte/auth.json";
+      AXO_GUFO_URL = "http://${host.ip}:11434";
+      AXO_MODEL = norion.defaultModel;
       HOME = "/var/lib/axophyte";
-    }
-    // lib.filterAttrs (
-      name: val:
-      builtins.elem name [
-        "ANTHROPIC_API_KEY"
-        "DEEPSEEK_API_KEY"
-        "GEMINI_API_KEY"
-      ]
-      && val != null
-      && val != ""
-    ) (secrets.service.models or { });
+    };
     serviceConfig = {
       ExecStart = lib.getExe axophyte;
-      # Optional overrides/new API keys without adding credentials to the Nix store.
-      EnvironmentFile = "-/var/lib/axophyte/providers.env";
       DynamicUser = true;
       StateDirectory = "axophyte";
       StateDirectoryMode = "0700";
@@ -81,9 +68,9 @@ in
       InaccessiblePaths = [
         "-/repo"
         "-/tank"
-        "-/store"
+        "-/hold"
       ];
-      # Public internet (Discord, model providers, and Tavily), DNS and the local model server only.
+      # Public internet (Discord, Parallel, and Tavily), DNS and the local Gufo server only.
       IPAddressDeny = [
         "localhost"
         "link-local"
@@ -94,7 +81,7 @@ in
         "100.64.0.0/10"
       ];
       IPAddressAllow = [
-        "10.3.3.1/32" # Zebes DNS resolver (nexus)
+        "10.5.5.1/32" # Norion DNS resolver (nexus)
         "${host.ip}/32"
       ];
     };

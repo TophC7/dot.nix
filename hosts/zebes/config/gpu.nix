@@ -1,4 +1,4 @@
-# RX 7900 GRE: reserved for the inference server (./polystrata) and tuned to run quieter.
+# RX 7900 GRE: reserved for ComfyUI (./comfy.nix) and tuned to run quieter.
 { lib, pkgs, ... }:
 {
   # The GPU belongs to the inference server alone. Any other ROCm/Vulkan user (even a

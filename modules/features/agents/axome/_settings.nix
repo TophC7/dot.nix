@@ -10,7 +10,7 @@
   ...
 }:
 let
-  zebes = import ../_zebes-models.nix hosts;
+  norion = import ../_norion-models.nix hosts;
   axomeMachines = import ./_machines.nix {
     inherit
       lib
@@ -44,11 +44,11 @@ in
       docs.retentionDays = 60;
       defaultModel = "agy/gemini-4-neon:medium";
       modelRoles = {
-        reason = "pi-google-ai-ultra/gemini-4-neon:high";
+        reason = "agy/gemini-4-neon:high";
+        conduct = "agy/gemini-4-neon:high";
         work = "agy/gemini-helium:high";
-        dash = "agy/claude-opus-5-5:low";
-        memory = "agy/claude-sonnet-5-5:medium";
-        local = "zebes/${zebes.defaultModel}:high";
+        dash = "norion/${norion.defaultModel}:high";
+        memory = "norion/${norion.defaultModel}:low";
       };
       pi = {
         enabled = true;

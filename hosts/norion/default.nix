@@ -15,9 +15,20 @@
   imports = lib.flatten [
     ## Norion Specific Imports ##
     ./hardware.nix
+    ./config
 
     ## Hardware ##
     inputs.hardware.nixosModules.framework-desktop-amd-ai-max-300-series
+
+    ## Additional Configs ##
+    (lib.features [
+      "agents"
+      "agents/agy"
+      "agents/axome/server"
+      "docker"
+      "pangolin/newt"
+      "pangolin/newt-host"
+    ])
   ];
 
   networking = {
