@@ -6,13 +6,11 @@
   ...
 }:
 {
-  imports = [ inputs.niri.nixosModules.niri ];
-
-  nixpkgs.overlays = [ inputs.niri.overlays.niri ];
+  nixpkgs.overlays = [ inputs.niri.overlays.default ];
 
   programs.niri = {
     enable = lib.mkDefault true;
-    package = lib.mkDefault pkgs.niri-unstable;
+    package = lib.mkDefault pkgs.niri;
   };
 
   services.displayManager.defaultSession = lib.mkDefault "niri";
@@ -32,8 +30,6 @@
       "org.freedesktop.impl.portal.Screencast" = lib.mkDefault [ "gnome" ];
     };
   };
-
-  systemd.user.services.niri-flake-polkit.enable = lib.mkDefault false;
 
   environment.systemPackages = with pkgs; [
     clapper

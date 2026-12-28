@@ -41,7 +41,7 @@ in
     };
 
     # Use cached CachyOS kernel from nimbus for initial install; switch back to linuxPackages-ryot once built
-    kernelPackages = pkgs.linuxPackages-ryot-zfs;
+    kernelPackages = pkgs.linuxPackages-ryot;
 
     initrd = {
       availableKernelModules = [

@@ -30,6 +30,7 @@ lib.mkIf enable {
       AXO_DISCORD_TOKEN = creds.token;
       AXO_TAVILY_KEY = creds.tavily;
       AXO_SERVERS = builtins.toJSON servers;
+      AXO_DM_USERS = "232223797317599234";
       AXO_GUFO_URL = "http://${host.ip}:11434";
       AXO_MODEL = norion.defaultModel;
       HOME = "/var/lib/axophyte";

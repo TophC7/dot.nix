@@ -87,6 +87,21 @@ in
         buildInputs = (old.buildInputs or [ ]) ++ [ final.oniguruma ];
       });
     })
+
+    # ponytail: remove once nixos-unstable picks up the nixpkgs master fix for
+    # hid-parser's flit_core <4 pin against flit-core 4.2.0.
+    (_final: prev: {
+      pythonPackagesExtensions = prev.pythonPackagesExtensions ++ [
+        (_pyFinal: pyPrev: {
+          hid-parser = pyPrev.hid-parser.overridePythonAttrs (old: {
+            postPatch = (old.postPatch or "") + ''
+              substituteInPlace pyproject.toml \
+                --replace-warn "'flit_core >=3.2,<4'" "'flit_core'"
+            '';
+          });
+        })
+      ];
+    })
   ];
 
   ## Localization ##
@@ -152,6 +167,7 @@ in
         "https://cache.nixos.org"
         "https://cache.numtide.com"
         "https://gufo.cachix.org"
+        "https://mandara.cachix.org"
       ];
 
       # The daemon reads the private key at runtime; it never enters the Nix store.
@@ -163,6 +179,7 @@ in
         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
         "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
         "gufo.cachix.org-1:rfZe3n4lHINgyoACKzs5EthIZmBNvEyCCtufUpth0PE="
+        "mandara.cachix.org-1:oOp26vScHzVwCDKAGScpvgPFE8r06UQpDyCdA5u1gh8="
       ]
       ++ lib.optional (nimbusSigningKey != null) nimbusSigningKey;
     };

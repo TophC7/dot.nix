@@ -41,69 +41,8 @@
 
     ## Theming ##
 
-    quickshell = {
-      url = "git+https://git.outfoxxed.me/outfoxxed/quickshell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    dankMaterialShell = {
-      url = "github:AvengeMedia/DankMaterialShell";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    dank-greeter = {
-      url = "github:AvengeMedia/dank-greeter";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    dms-actions = {
-      url = "github:AvengeMedia/dms-plugins";
-      flake = false;
-    };
-
-    dms-easyeffects = {
-      url = "github:jonkristian/dms-easyeffects";
-      flake = false;
-    };
-
-    dms-quick-tote = {
-      url = "github:JDKamalakar/DMS-Quick_Tote";
-      flake = false;
-    };
-
-    dms-clipboard-plus = {
-      url = "github:Dadangdut33/dms-plugins";
-      flake = false;
-    };
-
-    dms-github-heatmap = {
-      url = "github:JDKamalakar/DMS-GitHub_HeatMap";
-      flake = false;
-    };
-
-    dms-amd-gpu-monitor = {
-      url = "github:JDKamalakar/DMS-AMD_GPU_Monitor_Revive";
-      flake = false;
-    };
-
-    dms-cat-widget = {
-      url = "github:xi-ve/cat-dms";
-      flake = false;
-    };
-
-    dms-plugins = {
-      url = "git+https://git.ryot.foo/toph/dms-plugins";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    pana = {
-      url = "git+file:///repo/rust/pana";
-      inputs.mix-nix.follows = "mix-nix";
-      inputs.nixpkgs.follows = "nixpkgs";
-      inputs.home-manager.follows = "home-manager";
-      inputs.matugen.follows = "matugen";
-      inputs.niri.follows = "niri";
-    };
+    # Keep mandara's pinned nixpkgs: mandara.cachix.org prebuilt binaries are keyed to it.
+    mandara.url = "github:theHamdiz/mandara";
 
     anker-c200 = {
       url = "git+https://git.ryot.foo/toph/anker-powerconf-c200-linux";
@@ -111,7 +50,7 @@
     };
 
     niri = {
-      url = "github:tophc7/niri-flake";
+      url = "github:TophC7/niri";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -122,16 +61,6 @@
 
     rose-pine-hyprcursor = {
       url = "github:ndom91/rose-pine-hyprcursor";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    stylix = {
-      url = "github:danth/stylix";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
-    matugen = {
-      url = "github:/InioX/Matugen";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -159,8 +88,6 @@
     };
 
     ## Misc ##
-
-    spotifast.url = "github:crmne/spotifast";
 
     bonk = {
       # url = "github:tophc7/bonk";

@@ -37,7 +37,17 @@ in
     };
     settings = {
       axo.browser.executablePath = lib.getExe pkgs.helium;
-      window.theme = "system";
+      window = {
+        theme = "dark";
+        background = "tidal-stipple";
+        backgroundOpacity = 100;
+        showSubscriptionsApplet = true;
+        subscriptionsWarnAt = 80;
+        subscriptionsPinnedLimits."" = {
+          providerId = "agy";
+          limitId = "gemini-5h";
+        };
+      };
     };
   };
 

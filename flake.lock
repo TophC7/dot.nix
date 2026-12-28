@@ -51,11 +51,11 @@
         "rust-overlay": "rust-overlay"
       },
       "locked": {
-        "lastModified": 1798425516,
-        "narHash": "sha256-1o3dOdno2bscyDX97xmxbfQqL7X30/OC/XvlQbDoP2E=",
+        "lastModified": 1798473681,
+        "narHash": "sha256-vBNMFh9YKt4k3GGeUkDLggXkwxYiV8uWLV3BBhcXNcM=",
         "ref": "refs/heads/main",
-        "rev": "0dd2b7662349d663c16ef9f3c621138e19eb3703",
-        "revCount": 344,
+        "rev": "688e9bc49c5dd1ee4e07206ad9becbe56ad0f982",
+        "revCount": 347,
         "type": "git",
         "url": "file:///repo/rust/Axome"
       },

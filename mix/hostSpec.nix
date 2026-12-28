@@ -115,15 +115,6 @@ in
     description = "Desktop environment used by this host";
   };
 
-  options.niriShell = mkOption {
-    type = t.enum [
-      "dms"
-      "pana"
-    ];
-    default = "dms";
-    description = "Desktop shell used by Niri hosts";
-  };
-
   # dot.nix's own flag: drops the Toph wallpaper copy and Git push URL rewriting
   options.isMinimal = mkOption {
     type = t.bool;

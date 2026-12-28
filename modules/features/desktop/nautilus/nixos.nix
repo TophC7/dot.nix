@@ -22,6 +22,10 @@ let
             $out/share/gsettings-schemas/$name/glib-2.0/schemas
         '';
       });
+  # ponytail: nixpkgs pythonMetadataCheckPhase fails on turtle's mismatched dist-info name; drop once fixed upstream.
+  turtle = pkgs.turtle.overrideAttrs {
+    dontCheckPythonMetadata = true;
+  };
 in
 {
   environment.systemPackages = with pkgs; [

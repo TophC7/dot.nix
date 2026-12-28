@@ -7,9 +7,10 @@
   ...
 }:
 let
+  pointerCursor = config.home.pointerCursor;
   baseEnv = {
-    XCURSOR_THEME = config.home.pointerCursor.name or "Adwaita";
-    XCURSOR_PATH = "${config.home.pointerCursor.package or pkgs.adwaita-icon-theme}/share/icons";
+    XCURSOR_THEME = if pointerCursor.enable then pointerCursor.name else "Adwaita";
+    XCURSOR_PATH = "${if pointerCursor.enable then pointerCursor.package else pkgs.adwaita-icon-theme}/share/icons";
     # Zink: translates OpenGL → Vulkan for better perf on AMD
     MESA_LOADER_DRIVER_OVERRIDE = "zink";
   };

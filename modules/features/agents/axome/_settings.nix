@@ -40,14 +40,13 @@ in
         "parallel"
       ];
       agy.enabled = true;
-      subagents.maxTurns = 65;
       docs.retentionDays = 60;
       defaultModel = "agy/gemini-4-neon:medium";
       modelRoles = {
         reason = "agy/gemini-4-neon:high";
         conduct = "agy/gemini-4-neon:high";
         work = "agy/gemini-helium:high";
-        dash = "norion/${norion.defaultModel}:high";
+        dash = "agy/gemini-helium:high";
         memory = "norion/${norion.defaultModel}:low";
       };
       pi = {
@@ -77,6 +76,12 @@ in
         compaction = true;
         close = true;
       };
+    };
+    predict = {
+      enabled = true;
+      model = true;
+      nextWords = 2;
+      nextWordThreshold = 0.15;
     };
   };
 }
