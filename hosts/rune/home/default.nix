@@ -41,7 +41,6 @@
     remmina
     solaar
     texplorer
-    inputs.llm-agents.packages.${host.system}.claude-desktop
 
     # Web Dev
     gh

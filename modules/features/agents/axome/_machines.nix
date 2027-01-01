@@ -1,6 +1,6 @@
-# Axome machines, declared in `secrets.service.Axome.<host> = { id; key; }` (from
-# `axome-server keygen`). Every machine admits every other one and lists it under `machines`,
-# so no pairing links are needed.
+# Axome fleet topology. Machine identities (`{ id; key; }`) live in
+# `secrets.service.Axome.<host>` (from `axome-server keygen`).
+# Nimbus is the fleet coordinator; all other Axome hosts follow it declaratively.
 {
   lib,
   secrets,
@@ -8,16 +8,20 @@
   hosts,
 }:
 let
+  coordinatorName = "nimbus";
   machines = secrets.service.Axome;
-  peers = removeAttrs machines [ host.hostName ];
+  isCoordinator = host.hostName == coordinatorName;
+  # Every declared machine except the coordinator itself joins its static roster.
+  members = lib.mapAttrs (_: m: m.id) (removeAttrs machines [ coordinatorName ]);
 in
 {
+  inherit isCoordinator members;
   # This host's own `{ id; key; }`.
   self = machines.${host.hostName};
-  authorizedKeys = lib.mapAttrsToList (name: machine: "${machine.id} ${name}") peers;
-  # 7420 is Axome's default port for other machines.
-  machines = lib.mapAttrs (name: machine: {
-    inherit (machine) id;
-    addresses = [ "${hosts.${name}.ip}:7420" ];
-  }) peers;
+  # Coordinator target for `follow` on non-coordinator LAN hosts.
+  follow = {
+    id = machines.${coordinatorName}.id;
+    name = coordinatorName;
+    addresses = [ "${hosts.${coordinatorName}.ip}:7420" ];
+  };
 }

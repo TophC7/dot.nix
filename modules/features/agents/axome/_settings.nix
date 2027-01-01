@@ -3,22 +3,11 @@
 # settings.jsonc, which the desktop app and the server both read.
 {
   inputs,
-  lib,
-  secrets,
-  host,
   hosts,
   ...
 }:
 let
   norion = import ../_norion-models.nix hosts;
-  axomeMachines = import ./_machines.nix {
-    inherit
-      lib
-      secrets
-      host
-      hosts
-      ;
-  };
 in
 {
   imports = [
@@ -27,8 +16,9 @@ in
     ./_models.nix
   ];
 
-  programs.axome.settings = {
-    inherit (axomeMachines) machines;
+  programs.axome = {
+    enable = true;
+    settings = {
     axo = {
       defaultAgent = "axophyte";
       # Linked by _axophyte.nix.
@@ -39,7 +29,6 @@ in
         "agy"
         "parallel"
       ];
-      agy.enabled = true;
       docs.retentionDays = 60;
       defaultModel = "agy/gemini-4-neon:medium";
       modelRoles = {
@@ -48,6 +37,10 @@ in
         work = "agy/gemini-helium:high";
         dash = "agy/gemini-helium:high";
         memory = "norion/${norion.defaultModel}:low";
+      };
+      agy= {
+        enabled = true;
+        credentials = "separate";
       };
       pi = {
         enabled = true;
@@ -83,5 +76,6 @@ in
       nextWords = 2;
       nextWordThreshold = 0.15;
     };
+  };
   };
 }

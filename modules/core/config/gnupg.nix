@@ -1,9 +1,13 @@
-{ pkgs, ... }:
+{
+  host,
+  pkgs,
+  ...
+}:
 {
   # GnuPG
   programs.gnupg.agent = {
     enable = true;
-    pinentryPackage = pkgs.pinentry-gnome3;
+    pinentryPackage = if host.desktop != null then pkgs.pinentry-gnome3 else pkgs.pinentry-curses;
   };
-  services.pcscd.enable = true;
+  services.pcscd.enable = host.desktop != null;
 }

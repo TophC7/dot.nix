@@ -1,6 +1,5 @@
 {
   config,
-  inputs,
   secrets,
   lib,
   pkgs,
@@ -26,14 +25,14 @@ in
   programs.fish.shellAbbrs.axo = "axome-cli";
 
   programs.axome = {
-    # Set outright: wins over axome/server's settings-only default on a host with both.
-    # Unwrapped: the module installs the service itself, which the bundled `axome` duplicates.
-    package = inputs.axome.packages.${host.system}.axome-desktop-unwrapped;
+    # Set outright: wins over axome/server's headless default on a host with both.
+    desktop.enable = true;
     cli.enable = true;
-    # Other machines may open this one; nixos.nix opens the port.
+    # Other machines may open this one via the coordinator roster; nixos.nix opens the port.
     service = {
       network = true;
-      inherit (machines) authorizedKeys;
+      restartOnSwitch = true;
+      follow = lib.mkIf (!machines.isCoordinator) machines.follow;
     };
     settings = {
       axo.browser.executablePath = lib.getExe pkgs.helium;

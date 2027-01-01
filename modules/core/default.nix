@@ -27,45 +27,53 @@ in
     inputs.bonk.nixosModules.default
   ];
 
-  # bonk - NixOS workflow multitool (wraps nh, nix, nix-store)
+  # bonk - NixOS workflow multitool (wraps nh, nix, nix-store).
+  # Only enabled on hosts that have /repo or aren't minimal (skips compiling nh on caenus).
   programs.bonk = {
-    enable = true;
+    enable = host.mounts.repo || !host.isMinimal;
     buildHost = "nimbus";
     flakePath = "/repo/Nix/dot.nix";
     extraArgs = [ "--impure" ];
   };
 
   # System-wide packages, root accessible
-  environment.systemPackages = with pkgs; [
-    cachix
-    coreutils # basic gnu utils
-    curl
-    ethtool
-    eza # ls replacement
-    fresh-editor
-    ghostty.terminfo # xterm-ghostty for SSH sessions; ncurses already ships `ghostty`
-    git
-    git-crypt
-    gpg-tui
-    gtrash
-    jq
-    lazyjournal # journalctl viewer
-    micro
-    nmap # network scannero
-    openssh
-    pciutils
-    sshfs
-    superfile
-    unrar # rar extraction
-    unzip # zip extraction
-    wget
-    yazi
-    zellij
-    zip # zip compression
-  ];
+  environment.systemPackages =
+    with pkgs;
+    [
+      coreutils # basic gnu utils
+      curl
+      eza # ls replacement
+      ghostty.terminfo # xterm-ghostty for SSH sessions; ncurses already ships `ghostty`
+      git
+      git-crypt
+      gtrash
+      jq
+      lazyjournal # journalctl viewer
+      micro
+      openssh
+      unzip # zip extraction
+      wget
+      zip # zip compression
+    ]
+    ++ lib.optionals (host.system != "aarch64-linux") [
+      # fresh-editor isn't cached on cache.nixos.org for aarch64-linux.
+      fresh-editor
+    ]
+    ++ lib.optionals (host.mounts.repo || !host.isMinimal) [
+      cachix
+    ]
+    ++ lib.optionals (!host.isMinimal) [
+      ethtool
+      gpg-tui
+      nmap # network scanner
+      pciutils
+      sshfs
+      unrar # rar extraction
+      zellij
+    ];
 
-  # Enable print to PDF.
-  services.printing.enable = true;
+  # Enable print to PDF on desktops.
+  services.printing.enable = host.desktop != null;
 
   ## Nixpkgs config ##
   nixpkgs.config = {
@@ -80,14 +88,6 @@ in
   };
 
   nixpkgs.overlays = [
-    # Nixpkgs' Rust hook requires system Oniguruma, but Fresh omits it.
-    # Remove this override once fresh-editor declares the dependency upstream.
-    (final: prev: {
-      fresh-editor = prev.fresh-editor.overrideAttrs (old: {
-        buildInputs = (old.buildInputs or [ ]) ++ [ final.oniguruma ];
-      });
-    })
-
     # ponytail: remove once nixos-unstable picks up the nixpkgs master fix for
     # hid-parser's flit_core <4 pin against flit-core 4.2.0.
     (_final: prev: {
@@ -110,7 +110,7 @@ in
   networking.timeServers = [ "pool.ntp.org" ];
 
   ## Firmware and SUDO ##
-  hardware.enableAllFirmware = true;
+  hardware.enableAllFirmware = lib.mkDefault true;
 
   security.sudo = {
     extraConfig = ''

@@ -4,6 +4,7 @@
   lib,
   modulesPath,
   host,
+  inputs,
   ...
 }:
 {
@@ -23,8 +24,21 @@
       timeout = 3;
     };
 
-    # Use custom CachyOS kernel with ThinLTO, x86_64-v3, and BBR3
-    kernelPackages = pkgs.linuxPackages-ryot;
+    # Use custom CachyOS kernel with ThinLTO, x86_64-v3, and BBR3.
+    # ponytail: temp pinned to 7.2.x via the same mix.nix recipe; 7.3 amdgpu changed the default
+    # output color format (HDMI YCbCr 4:4:4 -> RGB) and washed out both monitors.
+    # Revert to `pkgs.linuxPackages-ryot` (and drop the flake input) once fixed.
+    kernelPackages =
+      let
+        cachyos = inputs.nix-cachyos-kernel-7_2;
+        ryot = import "${inputs.mix-nix}/overlays/ryot-kernels/kernel-ryot.nix" {
+          inherit lib inputs;
+          final = pkgs;
+          helpers = pkgs.callPackage "${cachyos}/helpers.nix" { };
+          cachyosKernels = cachyos.legacyPackages.${pkgs.stdenv.hostPlatform.system};
+        };
+      in
+      ryot.packages;
 
     # Kernel sysctl parameters
     kernel.sysctl = {

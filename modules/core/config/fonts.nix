@@ -1,5 +1,10 @@
-{ pkgs, lib, ... }:
 {
+  host,
+  lib,
+  pkgs,
+  ...
+}:
+lib.mkIf (host.desktop != null) {
   fonts = {
     packages = with pkgs; [
       # icon fonts

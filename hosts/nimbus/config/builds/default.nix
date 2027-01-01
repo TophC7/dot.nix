@@ -48,7 +48,7 @@ in
       HOST_BUILD_STATE = "/var/lib/host-builder";
       HOST_BUILD_SYSTEM = pkgs.stdenv.hostPlatform.system;
       # Hosts nothing consumes from the cache.
-      HOST_BUILD_SKIP = "meowl norion vm";
+      HOST_BUILD_SKIP = "meowl vm";
       # Store cleanup runs first (../gc.nix); refuse to start a build below this.
       HOST_BUILD_MIN_FREE_GIB = "30";
       HOST_BUILD_MIX_REPO = mixRepo;

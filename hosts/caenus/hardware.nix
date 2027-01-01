@@ -41,6 +41,14 @@
   fileSystems."/storage" = {
     device = "/dev/disk/by-uuid/a3666a64-591c-45ab-8393-3dd1a0a51d79";
     fsType = "ext4";
+    neededForBoot = true;
+  };
+
+  fileSystems."/nix" = {
+    device = "/storage/nix";
+    fsType = "none";
+    options = [ "bind" ];
+    neededForBoot = true;
   };
 
   fileSystems."/boot" = {

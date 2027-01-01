@@ -39,7 +39,6 @@
     libnotify
     loupe
     pavucontrol
-    playerctl
     qdirstat
     wev
     wf-recorder

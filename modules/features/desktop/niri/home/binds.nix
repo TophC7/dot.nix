@@ -30,7 +30,6 @@ in
       "Mod+F".spawn = [ (lib.getExe pkgs.nautilus) ];
 
       # Session
-      "Ctrl+Alt+Delete".quit = { };
       "Ctrl+Super+Delete".spawn = [
         "loginctl"
         "terminate-user"
@@ -47,7 +46,6 @@ in
         focus-workspace = 255;
       };
       "Mod+Space".toggle-overview = { };
-      "Mod+F1".show-hotkey-overlay = { };
 
       # Window and column management
       "Mod+Q".close-window = { };
@@ -76,44 +74,6 @@ in
         _props.allow-inhibiting = false;
         fullscreen-window = { };
       };
-
-      # Screenshots
-      "Print".screenshot = { };
-      "Shift+Print".screenshot-window = { };
-      "Mod+Print".screenshot-screen = { };
-
-      # Media
-      "XF86AudioRaiseVolume".spawn = [
-        "${pkgs.pamixer}/bin/pamixer"
-        "-i"
-        "5"
-      ];
-      "XF86AudioLowerVolume".spawn = [
-        "${pkgs.pamixer}/bin/pamixer"
-        "-d"
-        "5"
-      ];
-      "XF86AudioMute".spawn = [
-        (lib.getExe pkgs.pamixer)
-        "-t"
-      ];
-      "XF86AudioMicMute".spawn = [
-        (lib.getExe pkgs.pamixer)
-        "--default-source"
-        "-t"
-      ];
-      "XF86AudioPlay".spawn = [
-        "${pkgs.playerctl}/bin/playerctl"
-        "play-pause"
-      ];
-      "XF86AudioNext".spawn = [
-        "${pkgs.playerctl}/bin/playerctl"
-        "next"
-      ];
-      "XF86AudioPrev".spawn = [
-        "${pkgs.playerctl}/bin/playerctl"
-        "previous"
-      ];
     };
   };
 }

@@ -1,7 +1,7 @@
 {
   inputs,
-  secrets,
   lib,
+  secrets,
   host,
   hosts,
   ...
@@ -28,7 +28,8 @@ in
     openFirewall = true;
     listen = "0.0.0.0:7420";
     identityFile = "/etc/axome/server.pem";
-    inherit (machines) authorizedKeys;
+    restartOnSwitch = true;
+    follow = lib.mkIf (!machines.isCoordinator) machines.follow;
     web = {
       enable = true;
       openFirewall = true;

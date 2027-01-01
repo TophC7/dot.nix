@@ -22,8 +22,10 @@
           type = "tcp";
         };
 
+        # Traefik owns 0.0.0.0:443 to SNI-split *.share.axome.foo locally
+        # and TLS-passthrough everything else to rathole here.
         "pangolin-https" = {
-          bind_addr = "0.0.0.0:443";
+          bind_addr = "127.0.0.1:10443";
           type = "tcp";
         };
 

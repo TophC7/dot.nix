@@ -39,8 +39,8 @@ in
       "~/.local/bin"
     ];
     sessionVariables = {
-      EDITOR = lib.mkDefault "fresh";
-      VISUAL = lib.mkDefault "fresh";
+      EDITOR = lib.mkDefault (if host.system == "aarch64-linux" then "micro" else "fresh");
+      VISUAL = lib.mkDefault (if host.system == "aarch64-linux" then "micro" else "fresh");
       FLAKE = lib.mkDefault "/repo/Nix/dot.nix";
       NH_FLAKE = lib.mkDefault "/repo/Nix/dot.nix";
       SHELL = lib.getExe user.shell;
@@ -50,7 +50,7 @@ in
 
   xdg = {
     enable = true;
-    userDirs = {
+    userDirs = lib.mkIf (host.desktop != null) {
       enable = true;
       createDirectories = true;
       setSessionVariables = true;
@@ -63,16 +63,18 @@ in
   };
 
   # Core pkgs with no configs
-  home.packages = builtins.attrValues {
-    inherit (pkgs)
+  home.packages =
+    with pkgs;
+    [
       dust # disk usage
+    ]
+    ++ lib.optionals (!host.isMinimal) [
       openjdk25
-      ;
-  };
+    ];
 
   programs = {
     home-manager.enable = true;
-    nix-index.enable = true;
+    nix-index.enable = !host.isMinimal;
   };
 
   manual = {
